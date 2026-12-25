@@ -2,3 +2,7 @@
 /platform.html  /manthan.html        301!
 /demo           /get-in-touch.html   301!
 /demo.html      /get-in-touch.html   301!
+/meet-the-team  /team.html           301
+/tools          /calculators.html    301
+/tools/*        /calculators.html    301
+/home           /index.html          301

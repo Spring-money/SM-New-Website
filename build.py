@@ -10,6 +10,7 @@ from _orbit import orbit_section
 from _assets import faq_page_body, faq_jsonld, ORG_JSONLD
 from _company import about_body, principles_body, team_body
 from _calc import calculators_body
+from _legal import PRIVACY_POLICY, TERMS_OF_SERVICE
 
 APP = "demowealth.manthan.money"
 ADMIN = "demowealth.manthan.money/admin"
@@ -664,7 +665,6 @@ def write_legal(name, title, headings, extra=""):
 def write_delete_account():
     """Google Play's Data safety form links to /user-delete-request: keep this address and keep the page open to everyone."""
     email = "sayhi@spring.money"
-    confirm = lambda t: f'<span class="pending" style="color:#7A4A00;border-color:#B45309">TO CONFIRM: {t}</span>'
     text = ("Hello Spring Money,\r\n\r\nPlease delete my Spring: Financial Planning account and its data.\r\n\r\n"
             "Email address registered in the app: \r\nPhone number, if I signed up with one: \r\n\r\nThank you")
     mailto = f"mailto:{email}?subject={quote('Delete my account')}&amp;body={quote(text)}"
@@ -675,15 +675,21 @@ def write_delete_account():
     <ol>
       <li>Email us from the email address registered in the app, with the subject "Delete my account". If you signed up with a phone number, include it.</li>
       <li>We confirm that the account is yours.</li>
-      <li>We delete the account and its data within {confirm("number of")} days and email you when it is done.</li>
+      <li>We delete the account and its data within 90 business days and email you when it is done.</li>
     </ol>
     <p><a class="btn btn-primary" href="{mailto}">Request account deletion</a></p>
-    <p>No email app on this device? Write to <b>{email}</b> from your registered email address on another device. {confirm("address")}</p>
+    <p>No email app on this device? Write to <b>{email}</b> from your registered email address on another device.</p>
     <p><b>Never send passwords, OTPs, PAN or bank details in your request.</b> We don't need them to delete your account.</p>
-    <h2>What we delete</h2><p>{confirm("list of data, matching the Data safety form")}</p>
-    <h2>What we keep, why and for how long</h2><p>{confirm("records kept, reason and period")}</p>
-    <h2>Delete some data without closing your account</h2><p>{confirm("whether we offer this")} Email the same address with the subject "Delete some of my data" and tell us what to remove. Your account stays open.</p></div></section>'''
+    <h2>What we delete</h2><p>Your account and your profile data on our platform, such as your name, email address and phone number, and your information in our active databases. You will be logged out. You can't recover the account after this, but you can create a new one at any time.</p>
+    <h2>What we keep, why and for how long</h2><p>We may keep some information to prevent fraud, troubleshoot problems, assist with investigations, enforce our legal terms or comply with legal requirements. We keep it for no longer than three months after your account is closed, unless the law requires or permits longer, such as for tax or accounting. Data in backup archives is stored securely and not used for anything else until it can be deleted. See our <a href="privacy-policy.html">privacy policy</a>.</p>
+    <h2>Delete some data without closing your account</h2><p>You can also ask us to review, change or delete some of your information. Email the same address with the subject "Delete some of my data" and tell us what to remove. Your account stays open.</p></div></section>'''
     page("user-delete-request.html", "Delete your Spring: Financial Planning account | Spring Money", "How to ask Spring Money to delete your Spring: Financial Planning account and its data.", body)
+
+def write_app_legal(name, title, text):
+    body = f'''  <section class="page-hero"><div class="hero-bg" aria-hidden="true"></div><div class="wrap load"><p class="who">Legal</p><h1>{title}</h1><p class="lede">For the Spring: Financial Planning app.</p></div></section>
+  <section class="section" style="padding-top:0"><div class="wrap legal app-legal">
+{text}</div></section>'''
+    page(name, f"{title} | Spring Money", f"{title} for the Spring: Financial Planning app by 2AN Technologies Private Limited (Spring Money).", body)
 
 def write_contact():
     t = open(os.path.join(ROOT, "_demo_body.html")).read()
@@ -702,7 +708,8 @@ def write_soon(name, title, who, lede):
 
 def write_redirects():
     with open(os.path.join(ROOT, "_redirects"), "w") as f:
-        f.write("/platform       /manthan.html        301!\n/platform.html  /manthan.html        301!\n/demo           /get-in-touch.html   301!\n/demo.html      /get-in-touch.html   301!\n")
+        f.write("/platform       /manthan.html        301!\n/platform.html  /manthan.html        301!\n/demo           /get-in-touch.html   301!\n/demo.html      /get-in-touch.html   301!\n"
+                "/meet-the-team  /team.html           301\n/tools          /calculators.html    301\n/tools/*        /calculators.html    301\n/home           /index.html          301\n")
     redirect_stub("platform.html", "manthan.html", "Manthan | Spring Money")
     redirect_stub("demo.html", "get-in-touch.html", "Get in touch | Spring Money")
 
@@ -715,6 +722,8 @@ if __name__ == "__main__":
                 '<p class="muted">Contact details for the grievance officer are pending legal review. No names or numbers are shown until they are confirmed.</p>')
     write_legal("takedown.html", "Takedown policy", ["What this policy covers", "How to ask us to remove content", "What we need from you", "How we respond", "Contact"])
     write_delete_account()
+    write_app_legal("privacy-policy.html", "Privacy policy", "<p>Last updated June 01, 2022</p>\n" + PRIVACY_POLICY)
+    write_app_legal("terms-of-service.html", "Terms and conditions", TERMS_OF_SERVICE)
     write_soon("for-pms.html", "For portfolio managers", "For wealth advisors · PMS", "Manthan for PMS firms is coming soon. Get in touch if you'd like to hear when it's ready.")
     write_soon("for-ra.html", "For research analysts", "For wealth advisors · RA", "Manthan for research analysts is coming soon. Get in touch if you'd like to hear when it's ready.")
     write_soon("for-amc.html", "For AMCs", "For AMCs", "Spring Money for asset management companies is coming soon. Get in touch to talk to us.")
