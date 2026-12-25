@@ -29,6 +29,7 @@ RESOURCES = [("Calculators", "calculators.html", "Illustrative tools for client 
 def head(title, desc, robots=""):
     nav = ('      <li><a href="manthan.html">Manthan</a></li>\n'
            '      <li><a href="spring-sense.html"><img class="ss-nav" src="assets/spring-sense.svg" alt="">Spring Sense</a></li>\n'
+           '      <li><a href="pricing.html">Pricing</a></li>\n'
            + dd("For wealth advisors", ADVISORS, "advisors")
            + '      <li><a href="partners.html">Partners</a></li>\n'
            + dd("Resources", RESOURCES, "resources")
@@ -74,7 +75,7 @@ FOOT = f'''</main>
   <div class="wrap">
     <div style="margin-bottom:40px"><img src="assets/logo-reversed.svg" alt="Spring Money" width="150" height="25"><p style="margin-top:14px;max-width:30em">The technology partner for India's wealth advisors.</p></div>
     <div class="foot-grid">
-      <div><h4>Manthan</h4><ul><li><a href="manthan.html">Overview</a></li><li><a href="features.html">Features</a></li><li><a href="manthan.html#pricing">Pricing</a></li><li><a href="partners.html">Partners</a></li><li><a href="security.html">How we handle data</a></li></ul></div>
+      <div><h4>Manthan</h4><ul><li><a href="manthan.html">Overview</a></li><li><a href="features.html">Features</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="partners.html">Partners</a></li><li><a href="security.html">How we handle data</a></li></ul></div>
       <div><h4>For wealth advisors</h4><ul><li><a href="for-ria.html">RIA</a></li><li><a href="for-mfd.html">MFD</a></li><li><span class="na">PMS</span>{soon()}</li><li><span class="na">RA</span>{soon()}</li><li><span class="na">AMCs</span>{soon()}</li></ul></div>
       <div><h4>Resources</h4><ul><li><a href="calculators.html">Calculators</a></li><li><a href="https://www.youtube.com/@springmoney" target="_blank" rel="noopener">YouTube<span class="sr"> (opens in a new tab)</span></a></li></ul></div>
       <div><h4>About us</h4><ul><li><a href="about.html">About</a></li><li><a href="principles.html">Principles and practices</a></li><li><a href="team.html">Team</a></li><li><a href="{GIT}">Contact</a></li></ul></div>
@@ -97,7 +98,7 @@ FOOT = f'''</main>
 </html>
 '''
 
-# Pre-footer banner (copy spec v2): the same on every page except /get-in-touch
+# Pre-footer banner (copy spec v2): the same on every page except /get-in-touch and /pricing, which has its own
 BANNER = f'''  <section class="cta"><div class="wrap">
     <div class="cta-box"><h2>See Manthan in your brand.</h2><div class="hero-actions"><a class="btn btn-primary" href="{GIT}">Get in touch</a></div></div>
     <div class="doors">
@@ -108,7 +109,7 @@ BANNER = f'''  <section class="cta"><div class="wrap">
 
 def page(name, title, desc, body, robots=""):
     with open(os.path.join(ROOT, name), "w") as f:
-        f.write(head(title, desc, robots) + body + ("" if name == "get-in-touch.html" else BANNER) + FOOT)
+        f.write(head(title, desc, robots) + body + ("" if name in ("get-in-touch.html", "pricing.html") else BANNER) + FOOT)
 
 def cta(h=None, extra=""):
     """Kept for old call sites; the shared banner is added by page()."""

@@ -29,7 +29,7 @@ FAQ_ALL = [
  ("About Spring Money", [
   ("What is Spring Money?", "Spring Money is the technology partner for India's wealth advisors: firms that advise, distribute or both. Its platform, Manthan, gives them integrated intelligence, their own brand in front of clients and a platform customised to how they work."),
   ("Is Spring Money an investment adviser or a mutual fund distributor?", "No. Spring Money is a technology provider. Your firm advises or distributes under its own registration. We build the tools your team and your clients use."),
-  ("How does Spring Money make money?", "Firms pay 3 basis points (0.03%) of the assets they manage on Manthan, calculated annually and billed monthly. We take no commission or sales-linked payment from fund houses or other product makers."),
+  ("How does Spring Money make money?", "Firms pay us for their Manthan plan. Growth and Growth Plus are flat, so the price does not rise with the assets a firm manages inside a plan. We take no commission or sales-linked payment from fund houses or other product makers."),
   ("Where is Spring Money based?", "Pune, at MIT TBI on the MIT WPU campus in Kothrud. The company is 2AN Technologies Private Limited."),
  ]),
  ("For mutual fund distributors", [

@@ -4,7 +4,8 @@ Run: python3 build.py   Output is plain HTML; no build step is needed to view th
 import os
 from urllib.parse import quote
 from _shell import ROOT, GIT, WA, MAIL, SENSE_STATUS, page, cta, faq, soon, redirect_stub
-from _depth import dashboard_mock, roles, PRESETS, FAQ_PLATFORM, FAQ_SENSE, FAQ_HOME, PRICE_ANSWER, obcrm
+from _depth import dashboard_mock, roles, PRESETS, FAQ_PLATFORM, FAQ_SENSE, FAQ_HOME, obcrm
+from _pricing import pricing_body, pricing_summary, PRICE_ANSWER
 from _features import directory, count, status_chip
 from _orbit import orbit_section
 from _assets import faq_page_body, faq_jsonld, ORG_JSONLD
@@ -356,26 +357,6 @@ def write_home():
          "Manthan, from Spring Money, gives wealth advisors each family's full net worth, goals and conversations in one place, under the firm's own name.", home())
 
 # ------------------------------------------------------------------ MANTHAN (was /platform)
-PRICE_INCL = ["CRM", "White-label client app", "Onboarding and KYC", "Execution", "Registrar reconciliation", "Spring Sense AI", "Unlimited team members"]
-
-def pricing():
-    incl = "".join(f"<li>{x}</li>" for x in PRICE_INCL)
-    return f'''  <section class="section tint" id="pricing"><div class="wrap pricing">
-    <div class="reveal"><span class="eyebrow">Pricing</span><h2>Pricing that grows with your practice.</h2>
-      <p class="price-big" style="margin-top:22px">0.03% <small>a year of managed assets on the platform</small></p>
-      <p class="lede" style="margin-top:12px">3 basis points (0.03%) a year of managed assets on the platform, billed monthly.</p>
-      <ul class="incl">{incl}</ul>
-      <div class="hero-actions"><a class="btn btn-primary" href="{GIT}">Get in touch</a></div></div>
-    <div class="pcalc" data-pcalc>
-      <span class="illus">Illustration</span>
-      <div style="margin-top:16px"><label class="lbl" for="pc-aum"><span>Managed assets</span><output for="pc-aum" data-pc-aum>₹100 crore</output></label>
-        <input class="range" id="pc-aum" type="range" min="25" max="1000" step="5" value="100" aria-describedby="pc-note"></div>
-      <div class="res"><div><span>Yearly fee</span><b data-pc-year>₹3,00,000</b></div><div><span>Monthly bill</span><b data-pc-month>₹25,000</b></div></div>
-      <p class="fine" id="pc-note">For example, ₹100 crore of managed assets comes to ₹3,00,000 a year, billed as ₹25,000 a month. Illustrative. Calculated annually on managed assets and billed monthly. GST extra.</p>
-    </div>
-  </div></section>
-'''
-
 def write_manthan():
     def mod(id_, flip, tag, h, lede, bullets, mock):
         bl = "".join((f"<li><b>{x}</b> {y}</li>" if y else f"<li>{x}</li>") for x, y in bullets)
@@ -414,11 +395,11 @@ def write_manthan():
     <p style="margin-top:28px"><a class="tlink" href="features.html">Explore all capabilities</a></p>
   </div></section>
 '''
-    body += pricing()
+    body += pricing_summary()
     body += '''  <section class="section"><div class="wrap split"><div class="reveal"><span class="tag">Questions</span><h2>Frequently asked questions</h2></div><div>''' + faq(FAQ_PLATFORM + [("How is Manthan priced?", PRICE_ANSWER)]) + '''</div></div></section>
 ''' + faq_jsonld(FAQ_PLATFORM)
     body += cta("See Manthan in your own brand.")
-    page("manthan.html", "Manthan: the operating system for wealth practices | Spring Money", "Manthan is the platform your advisors rely on, and the white-labelled app your clients use. 3 basis points (0.03%) a year of managed assets, billed monthly.", body)
+    page("manthan.html", "Manthan: the operating system for wealth practices | Spring Money", "Manthan is the platform your advisors rely on, and the white-labelled app your clients use. Four plans, with flat pricing from Growth upward.", body)
 
 # ------------------------------------------------------------------ FEATURES / FAQ
 def write_features():
@@ -706,6 +687,9 @@ def write_soon(name, title, who, lede):
 '''
     page(name, f"{title} | Spring Money", lede, body, robots="noindex")
 
+def write_pricing():
+    page("pricing.html", "Manthan pricing: plans for RIAs and mutual fund distributors | Spring Money", "Four Manthan plans for Indian wealth advisors, with flat pricing from Growth upward. Compare every feature and estimate your cost over 1, 3 and 5 years.", pricing_body())
+
 def write_redirects():
     with open(os.path.join(ROOT, "_redirects"), "w") as f:
         f.write("/platform       /manthan.html        301!\n/platform.html  /manthan.html        301!\n/demo           /get-in-touch.html   301!\n/demo.html      /get-in-touch.html   301!\n"
@@ -721,7 +705,7 @@ if __name__ == "__main__":
     write_legal("grievances.html", "Grievances", ["Where to write to us", "Grievance officer: name, email, phone", "How we handle a grievance"],
                 '<p class="muted">Contact details for the grievance officer are pending legal review. No names or numbers are shown until they are confirmed.</p>')
     write_legal("takedown.html", "Takedown policy", ["What this policy covers", "How to ask us to remove content", "What we need from you", "How we respond", "Contact"])
-    write_delete_account()
+    write_delete_account(); write_pricing()
     write_app_legal("privacy-policy.html", "Privacy policy", "<p>Last updated June 01, 2022</p>\n" + PRIVACY_POLICY)
     write_app_legal("terms-of-service.html", "Terms and conditions", TERMS_OF_SERVICE)
     write_soon("for-pms.html", "For portfolio managers", "For wealth advisors · PMS", "Manthan for PMS firms is coming soon. Get in touch if you'd like to hear when it's ready.")
