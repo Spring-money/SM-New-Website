@@ -217,6 +217,11 @@
 .legal { max-width: 760px; }
 .legal h2 { font-size: 26px; margin: 36px 0 10px; }
 .legal p { color: var(--g600); }
+.legal ol { color: var(--g600); padding-left: 1.4em; margin: 0 0 24px; }
+.legal li { margin-bottom: 10px; }
+.legal p + p { margin-top: 14px; }
+.app-legal { overflow-wrap: anywhere; }
+.app-legal h2 { font-size: 22px; }
 .todo { border: 2px dashed var(--g500); background: #FFFBEB; color: #5C3B00; padding: 18px 22px; border-radius: var(--radius-s); font-weight: 600; margin: 28px 0; }
 .todo small { display: block; font-weight: 400; margin-top: 6px; }
 .house { position: relative; display: grid; place-items: center; min-height: 420px; }
