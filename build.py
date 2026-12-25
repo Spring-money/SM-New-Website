@@ -2,6 +2,7 @@
 """Generates the static pages of the Spring Money website (v1.2, revision brief of 19 Oct 2026).
 Run: python3 build.py   Output is plain HTML; no build step is needed to view the site."""
 import os
+from urllib.parse import quote
 from _shell import ROOT, GIT, WA, MAIL, SENSE_STATUS, page, cta, faq, soon, redirect_stub
 from _depth import dashboard_mock, roles, PRESETS, FAQ_PLATFORM, FAQ_SENSE, FAQ_HOME, PRICE_ANSWER, obcrm
 from _features import directory, count, status_chip
@@ -660,6 +661,30 @@ def write_legal(name, title, headings, extra=""):
     <div class="todo">To be written by legal.<small>This page is a placeholder. It holds the headings only, and no policy text has been drafted.</small></div>{extra}{hs}</div></section>'''
     page(name, f"{title} | Spring Money", f"{title} for Spring Money. Placeholder page: to be written by legal.", body)
 
+def write_delete_account():
+    """Google Play's Data safety form links to /user-delete-request: keep this address and keep the page open to everyone."""
+    email = "sayhi@spring.money"
+    confirm = lambda t: f'<span class="pending" style="color:#7A4A00;border-color:#B45309">TO CONFIRM: {t}</span>'
+    text = ("Hello Spring Money,\r\n\r\nPlease delete my Spring: Financial Planning account and its data.\r\n\r\n"
+            "Email address registered in the app: \r\nPhone number, if I signed up with one: \r\n\r\nThank you")
+    mailto = f"mailto:{email}?subject={quote('Delete my account')}&amp;body={quote(text)}"
+    body = f'''  <section class="page-hero"><div class="hero-bg" aria-hidden="true"></div><div class="wrap load"><p class="who">Legal</p><h1>Delete your Spring: Financial Planning account</h1>
+    <p class="lede">Use this page to ask us to delete your account in the <b>Spring: Financial Planning</b> app, made by <b>2AN Technologies Private Limited (Spring Money)</b>. You don't need to sign in or open the app.</p></div></section>
+  <section class="section" style="padding-top:0"><div class="wrap legal">
+    <h2 style="margin-top:0">How to request deletion</h2>
+    <ol>
+      <li>Email us from the email address registered in the app, with the subject "Delete my account". If you signed up with a phone number, include it.</li>
+      <li>We confirm that the account is yours.</li>
+      <li>We delete the account and its data within {confirm("number of")} days and email you when it is done.</li>
+    </ol>
+    <p><a class="btn btn-primary" href="{mailto}">Request account deletion</a></p>
+    <p>No email app on this device? Write to <b>{email}</b> from your registered email address on another device. {confirm("address")}</p>
+    <p><b>Never send passwords, OTPs, PAN or bank details in your request.</b> We don't need them to delete your account.</p>
+    <h2>What we delete</h2><p>{confirm("list of data, matching the Data safety form")}</p>
+    <h2>What we keep, why and for how long</h2><p>{confirm("records kept, reason and period")}</p>
+    <h2>Delete some data without closing your account</h2><p>{confirm("whether we offer this")} Email the same address with the subject "Delete some of my data" and tell us what to remove. Your account stays open.</p></div></section>'''
+    page("user-delete-request.html", "Delete your Spring: Financial Planning account | Spring Money", "How to ask Spring Money to delete your Spring: Financial Planning account and its data.", body)
+
 def write_contact():
     t = open(os.path.join(ROOT, "_demo_body.html")).read()
     page("get-in-touch.html", "Get in touch | Spring Money", "Get in touch with Spring Money to see Manthan, set up the way your firm works. Or reach us on WhatsApp or at sayhi@spring.money.", t)
@@ -689,6 +714,7 @@ if __name__ == "__main__":
     write_legal("grievances.html", "Grievances", ["Where to write to us", "Grievance officer: name, email, phone", "How we handle a grievance"],
                 '<p class="muted">Contact details for the grievance officer are pending legal review. No names or numbers are shown until they are confirmed.</p>')
     write_legal("takedown.html", "Takedown policy", ["What this policy covers", "How to ask us to remove content", "What we need from you", "How we respond", "Contact"])
+    write_delete_account()
     write_soon("for-pms.html", "For portfolio managers", "For wealth advisors · PMS", "Manthan for PMS firms is coming soon. Get in touch if you'd like to hear when it's ready.")
     write_soon("for-ra.html", "For research analysts", "For wealth advisors · RA", "Manthan for research analysts is coming soon. Get in touch if you'd like to hear when it's ready.")
     write_soon("for-amc.html", "For AMCs", "For AMCs", "Spring Money for asset management companies is coming soon. Get in touch to talk to us.")
