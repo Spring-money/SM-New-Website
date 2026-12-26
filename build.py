@@ -3,7 +3,7 @@
 Run: python3 build.py   Output is plain HTML; no build step is needed to view the site."""
 import os, re
 from urllib.parse import quote
-from _shell import ROOT, GIT, WA, MAIL, SENSE_STATUS, page, cta, faq, soon, redirect_stub
+from _shell import ROOT, GIT, SITE, SAME_AS, site_url, WA, MAIL, SENSE_STATUS, page, cta, faq, soon, redirect_stub
 from _depth import dashboard_mock, roles, PRESETS, FAQ_PLATFORM, FAQ_SENSE, FAQ_HOME, obcrm
 from _pricing import pricing_body, pricing_summary, PRICE_ANSWER
 from _features import directory, count, status_chip
@@ -727,18 +727,17 @@ def write_redirects():
     redirect_stub("platform.html", "manthan.html", "Manthan | Spring Money")
     redirect_stub("demo.html", "get-in-touch.html", "Get in touch | Spring Money")
 
-SITE = "https://spring.money"
-PLACEHOLDERS = {"privacy.html", "terms.html", "grievances.html", "takedown.html"}  # add to the sitemap once their text is final
+PLACEHOLDERS = {"grievances.html", "takedown.html"}  # add to the sitemap once their text is final
 
 def write_sitemap():
     urls = ""
     for name in sorted(os.listdir(ROOT)):
-        if not name.endswith(".html") or name.startswith("_") or name in PLACEHOLDERS:
+        if not name.endswith(".html") or name.startswith("_") or name in PLACEHOLDERS or name in SAME_AS:
             continue
         with open(os.path.join(ROOT, name)) as f:
             if '<meta name="robots" content="noindex">' in f.read():
                 continue
-        urls += f"  <url><loc>{SITE}/{'' if name == 'index.html' else name[:-5]}</loc></url>\n"
+        urls += f"  <url><loc>{site_url(name)}</loc></url>\n"
     with open(os.path.join(ROOT, "sitemap.xml"), "w") as f:
         f.write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
     with open(os.path.join(ROOT, "robots.txt"), "w") as f:
@@ -747,14 +746,14 @@ def write_sitemap():
 if __name__ == "__main__":
     write_home(); write_manthan(); write_features(); write_faq(); write_sense(); write_mfd(); write_ria(); write_partners()
     write_security(); write_about(); write_contact(); write_calculators()
-    write_legal("privacy.html", "Privacy policy", ["Who we are", "What we collect on this website", "How we use it", "Your choices", "Contact"])
-    write_legal("terms.html", "Terms of use", ["Using this website", "Our services", "Intellectual property", "Limits of liability", "Contact"])
     write_legal("grievances.html", "Grievances", ["Where to write to us", "Grievance officer: name, email, phone", "How we handle a grievance"],
                 '<p class="muted">Contact details for the grievance officer are pending legal review. No names or numbers are shown until they are confirmed.</p>')
     write_legal("takedown.html", "Takedown policy", ["What this policy covers", "How to ask us to remove content", "What we need from you", "How we respond", "Contact"])
     write_delete_account(); write_pricing(); write_404()
-    write_app_legal("privacy-policy.html", "Privacy policy", "<p>Last updated June 01, 2022</p>\n" + PRIVACY_POLICY)
-    write_app_legal("terms-of-service.html", "Terms and conditions", TERMS_OF_SERVICE)
+    for name in ("privacy-policy.html", "privacy.html"):
+        write_app_legal(name, "Privacy policy", "<p>Last updated June 01, 2022</p>\n" + PRIVACY_POLICY)
+    for name in ("terms-of-service.html", "terms.html"):
+        write_app_legal(name, "Terms and conditions", TERMS_OF_SERVICE)
     write_soon("for-pms.html", "For portfolio managers", "For wealth advisors · PMS", "Manthan for PMS firms is coming soon. Get in touch if you'd like to hear when it's ready.")
     write_soon("for-ra.html", "For research analysts", "For wealth advisors · RA", "Manthan for research analysts is coming soon. Get in touch if you'd like to hear when it's ready.")
     write_soon("for-amc.html", "For AMCs", "For AMCs", "Spring Money for asset management companies is coming soon. Get in touch to talk to us.")

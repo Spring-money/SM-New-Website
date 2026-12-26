@@ -7,7 +7,7 @@ Double-click `index.html`, or run `python3 -m http.server` in this folder. No in
 `build.py` regenerates the pages (`python3 build.py`); the HTML files are plain and work without it. `_check.py`, `_scenes.py` and `_contrast.py` are the test scripts (Playwright with local Chrome).
 
 ## Pages (12)
-`index` · `platform` · `for-mfd` · `for-ria` · `spring-sense` · `partners` · `security` · `about` · `demo` · `privacy`, `terms`, `grievances` (placeholders, marked "to be written by legal").
+`index` · `platform` · `for-mfd` · `for-ria` · `spring-sense` · `partners` · `security` · `about` · `demo` · `privacy`, `terms` (same text as `privacy-policy` and `terms-of-service`) · `grievances` (placeholders, marked "to be written by legal").
 Stage 1 sitemap and copy: `01-sitemap-and-copy.md`. Screenshots of every page at 1440 and 390 px: `shots/`. Each Spring Sense scene: `shots/sense-*`.
 
 ## What is new on top of the revamp draft
