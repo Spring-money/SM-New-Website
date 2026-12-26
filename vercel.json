@@ -11,6 +11,17 @@
     { "source": "/meet-the-team", "destination": "/team.html", "permanent": true },
     { "source": "/tools", "destination": "/calculators.html", "permanent": true },
     { "source": "/tools/:path*", "destination": "/calculators.html", "permanent": true },
-    { "source": "/home", "destination": "/index.html", "permanent": true }
+    { "source": "/home", "destination": "/index.html", "permanent": true },
+    { "source": "/about-us", "destination": "/about.html", "permanent": true },
+    { "source": "/our-partners", "destination": "/partners.html", "permanent": true },
+    { "source": "/help", "destination": "/faq.html", "permanent": true },
+    { "source": "/home-page", "destination": "/index.html", "permanent": true },
+    { "source": "/income-tax-calculator", "destination": "/calculators.html", "permanent": true },
+    { "source": "/income-tax-calculator/quiz", "destination": "/calculators.html", "permanent": true },
+    { "source": "/academy/tools/:path*", "destination": "/calculators.html", "permanent": true },
+    { "source": "/services/:path*", "destination": "/find-an-advisor.html", "permanent": true },
+    { "source": "/user-delete-request/otp", "destination": "/user-delete-request.html", "permanent": true },
+    { "source": "/user-delete-request/verify", "destination": "/user-delete-request.html", "permanent": true },
+    { "source": "/user-delete-request/user-deletion-done", "destination": "/user-delete-request.html", "permanent": true }
   ]
 }

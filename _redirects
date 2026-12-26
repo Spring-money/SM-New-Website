@@ -6,3 +6,14 @@
 /tools          /calculators.html    301
 /tools/*        /calculators.html    301
 /home           /index.html          301
+/about-us       /about.html          301
+/our-partners   /partners.html       301
+/help           /faq.html            301
+/home-page      /index.html          301
+/income-tax-calculator /calculators.html    301
+/income-tax-calculator/quiz /calculators.html    301
+/academy/tools/* /calculators.html    301
+/services/*     /find-an-advisor.html 301
+/user-delete-request/otp /user-delete-request.html 301
+/user-delete-request/verify /user-delete-request.html 301
+/user-delete-request/user-deletion-done /user-delete-request.html 301

@@ -69,7 +69,7 @@ Andy's original is backed up in `work/web/_v2-andy-backup/`. Rebuild with `pytho
 `about.html`, `principles.html`, `team.html` and `clients.html` share one Company sub-nav. The source is `_company.py`.
 - **Team.** Names and titles come from the current springmoney.in/meet-the-team page and from Slack profiles. Photos are the black-and-white portraits from the current site, resized.
   - Website people not found in Slack were left out, as likely no longer here: Rishabh Shetty, Ravinder Singh, Sahil Panda, Nirmal Nehra, Akhilesh Patidar.
-  - Added from Slack: Atharva, Satvika, Sushant, Navnath Gavde and Abhijit Sonawane. They have initials instead of photos. Titles for Navnath and Abhijit are inferred from their work in #general.
+  - Added from Slack: Atharva and Navnath Gavde. They have initials instead of photos. The title for Navnath is inferred from work in #general.
   - AJ to confirm with each person before going live, especially those who are new to the page.
 - **Clients.** The list combines the firms in the repo with Slack, which added Money Lancer and HumFauji and the name "Prudeno Wealth". "Moved from" comes from Nikhil's note in #rta-recon-reports. Each firm must agree to be named, so the page shows a draft chip.
 - **Testimonials.** There are three empty quote slots. We need real quotes, approved by each firm, about the software only.

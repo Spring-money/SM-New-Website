@@ -111,16 +111,12 @@ TEAM = [
    ("Omkar Jadhav", "Co-founder", "Partnerships and the firms we work with.", "omkar")]),
  ("Product", [
    ("Atharva Joshi", "Chief of Product", "Roadmap and priorities across distributor and adviser firms.", ""),
-   ("Khushi Pawar", "Product", "The product backlog and what firms ask for.", "khushi"),
-   ("Satvika Deshpande", "Sprint operations", "Planning, releases and registrar reconciliation checks.", "")]),
+   ("Khushi Pawar", "Product", "The product backlog and what firms ask for.", "khushi")]),
  ("Engineering", [
    ("Arnav Limaye", "Engineering", "Architecture, multi-tenancy and integrations.", "arnav"),
    ("Neeraj Singh", "Frontend engineering", "The screens your team and clients use.", "neeraj"),
    ("Saurabh Pharate", "Engineering", "Building and shipping the platform.", "saurabh"),
-   ("Navnath Gavde", "Engineering", "Asset mapping and production support for firms going live.", ""),
-   ("Sushant", "Backend engineering", "The Frappe backend and registrar data.", ""),
-   ("Sheetal Datir", "QA lead", "Testing every release before it reaches firms.", ""),
-   ("Abhijit Sonawane", "Quality assurance", "Testing new features before they ship.", "")]),
+   ("Navnath Gavde", "Engineering", "Asset mapping and production support for firms going live.", "")]),
 ]
 
 AV = ["#006E4A", "#2E6FD8", "#1D4ED8", "#9A3412", "#6D28D9", "#0A0D0C", "#0E5235", "#B45309"]

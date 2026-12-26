@@ -693,7 +693,19 @@ def write_pricing():
 def write_redirects():
     with open(os.path.join(ROOT, "_redirects"), "w") as f:
         f.write("/platform       /manthan.html        301!\n/platform.html  /manthan.html        301!\n/demo           /get-in-touch.html   301!\n/demo.html      /get-in-touch.html   301!\n"
-                "/meet-the-team  /team.html           301\n/tools          /calculators.html    301\n/tools/*        /calculators.html    301\n/home           /index.html          301\n")
+                "/meet-the-team  /team.html           301\n/tools          /calculators.html    301\n/tools/*        /calculators.html    301\n/home           /index.html          301\n"
+                # addresses from the old site
+                "/about-us       /about.html          301\n"
+                "/our-partners   /partners.html       301\n"
+                "/help           /faq.html            301\n"
+                "/home-page      /index.html          301\n"
+                "/income-tax-calculator /calculators.html    301\n"
+                "/income-tax-calculator/quiz /calculators.html    301\n"
+                "/academy/tools/* /calculators.html    301\n"
+                "/services/*     /find-an-advisor.html 301\n"
+                "/user-delete-request/otp /user-delete-request.html 301\n"
+                "/user-delete-request/verify /user-delete-request.html 301\n"
+                "/user-delete-request/user-deletion-done /user-delete-request.html 301\n")
     redirect_stub("platform.html", "manthan.html", "Manthan | Spring Money")
     redirect_stub("demo.html", "get-in-touch.html", "Get in touch | Spring Money")
 
