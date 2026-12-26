@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generates the static pages of the Spring Money website (v1.2, revision brief of 19 Oct 2026).
 Run: python3 build.py   Output is plain HTML; no build step is needed to view the site."""
-import os
+import os, re
 from urllib.parse import quote
 from _shell import ROOT, GIT, WA, MAIL, SENSE_STATUS, page, cta, faq, soon, redirect_stub
 from _depth import dashboard_mock, roles, PRESETS, FAQ_PLATFORM, FAQ_SENSE, FAQ_HOME, obcrm
@@ -687,13 +687,43 @@ def write_soon(name, title, who, lede):
 '''
     page(name, f"{title} | Spring Money", lede, body, robots="noindex")
 
+def write_404():
+    links = [("Pricing", "pricing.html", "Plans, and an estimate of your monthly cost"), ("For RIAs", "for-ria.html", "SEBI-registered investment advisers"),
+             ("For MFDs", "for-mfd.html", "Mutual fund distributors"), ("Calculators", "calculators.html", "Illustrative tools for client meetings"),
+             ("Partners", "partners.html", "Exchanges, registrars, KYC and e-sign"), ("About us", "about.html", "Who we are"),
+             ("Questions", "faq.html", "Answers firms ask for most"), ("Delete my account", "user-delete-request.html", "For Spring Money app users")]
+    items = "".join(f'<li><a href="{h}"><b>{t}</b></a><br>{d}</li>' for t, h, d in links)
+    page("404.html", "Page not found | Spring Money", "This page does not exist or has been retired.", f'''  <section class="page-hero"><div class="hero-bg" aria-hidden="true"></div><div class="wrap load"><p class="who">Page not found</p><h1>We can't find that page.</h1>
+    <p class="lede">The address may be mistyped, or the page may have been retired. One of these may help.</p>
+    <div class="hero-actions"><a class="btn btn-primary" href="index.html">Go to the home page</a></div>
+    <ul class="links-404">{items}</ul></div></section>
+''', robots="noindex")
+    # served at any depth (/blog/some-article), so its links must start from the site root
+    path = os.path.join(ROOT, "404.html")
+    with open(path) as f:
+        html = re.sub(r'(href|src)="(?!https?:|mailto:|#|/)', r'\1="/', f.read())
+    with open(path, "w") as f:
+        f.write(html)
+
 def write_pricing():
     page("pricing.html", "Manthan pricing: plans for RIAs and mutual fund distributors | Spring Money", "Four Manthan plans for Indian wealth advisors, with flat pricing from Growth upward. Compare every feature and estimate your monthly price as your business grows.", pricing_body())
 
 def write_redirects():
     with open(os.path.join(ROOT, "_redirects"), "w") as f:
         f.write("/platform       /manthan.html        301!\n/platform.html  /manthan.html        301!\n/demo           /get-in-touch.html   301!\n/demo.html      /get-in-touch.html   301!\n"
-                "/meet-the-team  /team.html           301\n/tools          /calculators.html    301\n/tools/*        /calculators.html    301\n/home           /index.html          301\n")
+                "/meet-the-team  /team.html           301\n/tools          /calculators.html    301\n/tools/*        /calculators.html    301\n/home           /index.html          301\n"
+                # addresses from the old site
+                "/about-us       /about.html          301\n"
+                "/our-partners   /partners.html       301\n"
+                "/help           /faq.html            301\n"
+                "/home-page      /index.html          301\n"
+                "/income-tax-calculator /calculators.html    301\n"
+                "/income-tax-calculator/quiz /calculators.html    301\n"
+                "/academy/tools/* /calculators.html    301\n"
+                "/services/*     /find-an-advisor.html 301\n"
+                "/user-delete-request/otp /user-delete-request.html 301\n"
+                "/user-delete-request/verify /user-delete-request.html 301\n"
+                "/user-delete-request/user-deletion-done /user-delete-request.html 301\n")
     redirect_stub("platform.html", "manthan.html", "Manthan | Spring Money")
     redirect_stub("demo.html", "get-in-touch.html", "Get in touch | Spring Money")
 
@@ -705,7 +735,7 @@ if __name__ == "__main__":
     write_legal("grievances.html", "Grievances", ["Where to write to us", "Grievance officer: name, email, phone", "How we handle a grievance"],
                 '<p class="muted">Contact details for the grievance officer are pending legal review. No names or numbers are shown until they are confirmed.</p>')
     write_legal("takedown.html", "Takedown policy", ["What this policy covers", "How to ask us to remove content", "What we need from you", "How we respond", "Contact"])
-    write_delete_account(); write_pricing()
+    write_delete_account(); write_pricing(); write_404()
     write_app_legal("privacy-policy.html", "Privacy policy", "<p>Last updated June 01, 2022</p>\n" + PRIVACY_POLICY)
     write_app_legal("terms-of-service.html", "Terms and conditions", TERMS_OF_SERVICE)
     write_soon("for-pms.html", "For portfolio managers", "For wealth advisors · PMS", "Manthan for PMS firms is coming soon. Get in touch if you'd like to hear when it's ready.")
