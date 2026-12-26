@@ -1,5 +1,5 @@
-"""The pricing page and every price shown elsewhere on the site. All prices, plan limits, comparison rows and the two
-display switches (SHOW_ROLLOUT_TAGS, SHOW_COMPETITOR) live in _pricing.json."""
+"""The pricing page and every price shown elsewhere on the site. All prices, plan limits, comparison rows and the
+SHOW_ROLLOUT_TAGS switch live in _pricing.json."""
 import json, os
 from html import escape
 from _shell import ROOT, GIT
@@ -7,7 +7,7 @@ from _shell import ROOT, GIT
 with open(os.path.join(ROOT, "_pricing.json"), encoding="utf-8") as f:
     DATA = json.load(f)
 C, TIERS, COMPARISON = DATA["config"], DATA["tiers"], DATA["comparison"]
-SHOW_MARKET, SHOW_ROLLOUT = C["SHOW_COMPETITOR"], C["SHOW_ROLLOUT_TAGS"]
+SHOW_ROLLOUT = C["SHOW_ROLLOUT_TAGS"]
 PLAN_KEYS = ["base", "growth", "growthPlus", "enterprise"]
 
 def inr(n):
@@ -19,17 +19,11 @@ def inr(n):
         head = head[:-2]
     return "₹" + ",".join(parts + [tail])
 
-def market_year(aum):
-    """Same rule as marketYear() in pricing.js."""
-    return C["MARKET_FLAT"] + sum((min(aum, hi) - lo) * per_cr for lo, hi, per_cr in C["MARKET_SLABS"] if aum > lo)
-
-# A price edit must not leave the comparison table or the benchmark behind.
+# A price edit must not leave the comparison table behind.
 _text = json.dumps(COMPARISON, ensure_ascii=False)
 for _n in (C["BASE_MIN"], C["GROWTH_YEAR"] / 12, C["PLUS_YEAR"] / 12, C["ENT_YEAR"] / 12, C["BRANDED_APP_GROWTH"], C["EXTRA_SEAT_YEAR"] / 12,
            C["GROWTH_YEAR"] * (1 - C["YEARLY_DISCOUNT"]), C["PLUS_YEAR"] * (1 - C["YEARLY_DISCOUNT"])):
     assert inr(_n) in _text, f"{inr(_n)} is in config but not in the comparison rows of _pricing.json"
-for _aum, _price in DATA["marketBenchmarkAnnualByAumCr"].items():
-    assert market_year(int(_aum)) == _price, f"market benchmark at {_aum} Cr"
 
 GROWTH_M, PLUS_M, ENT_M = inr(C["GROWTH_YEAR"] / 12), inr(C["PLUS_YEAR"] / 12), inr(C["ENT_YEAR"] / 12)
 OFF = f'{C["YEARLY_DISCOUNT"]:.0%}'
@@ -81,37 +75,34 @@ def bps_example(aum):
 
 # ------------------------------------------------------------------ flat-pricing band
 def band_chart(lo, hi):
-    """Price change against AUM, drawn at build time. pricing.js only adds the hover tooltip."""
-    pts = [(a, (market_year(a) / market_year(lo) - 1) * 100) for a in (lo + (hi - lo) * i / 7 for i in range(8))]
+    """AUM growth against price change, drawn at build time. pricing.js only adds the hover tooltip."""
+    pts = [(a, (a / lo - 1) * 100) for a in (lo + (hi - lo) * i / 7 for i in range(8))]
     top = pts[7][1]
     W, H, L, R, T, B = 400, 220, 54, 100, 16, 32
     pw, ph = W - L - R, H - T - B
-    peak = -(-top // 50) * 50 if SHOW_MARKET else 50
+    peak = -(-top // 50) * 50
     x = lambda i: round(L + pw * i / 7, 1)
     y = lambda v: round(T + ph - ph * v / peak, 1)
     g = ""
     for v in range(0, int(peak) + 1, 50):
         g += f'<line class="grid" x1="{L}" x2="{L + pw}" y1="{y(v)}" y2="{y(v)}"/><text x="{L - 8}" y="{y(v) + 4}" text-anchor="end">{"+" if v else ""}{v}%</text>'
-    g += f'<text x="{L}" y="{H - 8}">₹{lo} Cr</text><text x="{L + pw}" y="{H - 8}" text-anchor="end">₹{hi} Cr</text>'
-    if SHOW_MARKET:
-        line = " ".join(f"{x(i)},{y(m)}" for i, (a, m) in enumerate(pts))
-        g += (f'<polygon class="mkt-area" points="{line} {x(7)},{y(0)}"/><polyline class="mkt" points="{line}"/><circle class="mkt-dot" cx="{x(7)}" cy="{y(top)}" r="4"/>'
-              f'<text class="lb" x="{x(7) + 10}" y="{y(top) + 1}">AUM-linked</text><text x="{x(7) + 10}" y="{y(top) + 17}">+{top:.0f}%</text>')
-    g += (f'<line class="us" x1="{x(0)}" x2="{x(7)}" y1="{y(0)}" y2="{y(0)}"/><circle class="us-dot" cx="{x(7)}" cy="{y(0)}" r="4"/>'
+    g += (f'<text x="{L}" y="{H - 8}">₹{lo} Cr</text><text x="{L + pw}" y="{H - 8}" text-anchor="end">₹{hi} Cr</text>'
+          f'<polygon class="aum-area" points="{x(0)},{y(0)} {x(7)},{y(top)} {x(7)},{y(0)}"/><polyline class="aum" points="{x(0)},{y(0)} {x(7)},{y(top)}"/><circle class="aum-dot" cx="{x(7)}" cy="{y(top)}" r="4"/>'
+          f'<text class="lb" x="{x(7) + 10}" y="{y(top) + 1}">Your AUM</text><text x="{x(7) + 10}" y="{y(top) + 17}">+{top:.0f}%</text>'
+          f'<line class="us" x1="{x(0)}" x2="{x(7)}" y1="{y(0)}" y2="{y(0)}"/><circle class="us-dot" cx="{x(7)}" cy="{y(0)}" r="4"/>'
           f'<text class="lb" x="{x(7) + 10}" y="{y(0) - 5}">Manthan</text><text x="{x(7) + 10}" y="{y(0) + 11}">0%</text><line class="xh" y1="{T}" y2="{T + ph}" visibility="hidden"/>')
     for i, (a, m) in enumerate(pts):
-        tip = f"AUM ₹{a:.0f} Cr|Manthan: 0%" + (f"|AUM-linked: +{m:.0f}%" if SHOW_MARKET else "")
-        g += f'<rect class="hit" data-x="{x(i)}" data-y="{y(m if SHOW_MARKET else 0)}" data-tip="{tip}" x="{round(x(i) - pw / 14, 1)}" y="{T}" width="{round(pw / 7, 1)}" height="{ph}"/>'
-    label = "Line chart: Manthan price stays flat at 0%" + (" while AUM-linked pricing rises" if SHOW_MARKET else "") + f" as AUM grows from {lo} to {hi} crore"
+        g += (f'<rect class="hit" data-x="{x(i)}" data-y="{y(m)}" data-tip="AUM ₹{a:.0f} Cr|Your AUM: {"+" if i else ""}{m:.0f}%|Manthan price: 0%"'
+              f' x="{round(x(i) - pw / 14, 1)}" y="{T}" width="{round(pw / 7, 1)}" height="{ph}"/>')
+    label = f"Line chart: your AUM grows {top:.0f}%, from {lo} to {hi} crore, while the Manthan price stays flat at 0%"
     return f'<div class="px-chart" data-chart><svg viewBox="0 0 {W} {H}" role="img" aria-label="{label}">{g}</svg><div class="px-tip" hidden></div></div>'
 
 def flat_card(name, lo, hi, year):
-    rise = round((market_year(hi) / market_year(lo) - 1) * 100)
-    them = (f'<div><small><i class="mkt"></i>AUM-linked platforms</small><b>+{rise}%</b><span>Price rises with every crore added</span></div>' if SHOW_MARKET else "")
     bps_lo, bps_hi = (year / (a * C["BASE_PER_CR"]) for a in (lo, hi))
     return f'''<article class="px-flat"><h3 class="serif">On {name}</h3><p class="px-fit">Your book grows from ₹{lo} Cr to ₹{hi} Cr</p>
-      <div class="px-duel"><div class="us"><small><i></i>Manthan price change</small><b>0%</b><span>{inr(year / 12)} a month at both ends</span></div>{them}</div>
-      <h4>Change in annual platform price as AUM grows</h4>{band_chart(lo, hi)}
+      <div class="px-duel"><div><small><i class="aum"></i>Your AUM</small><b>+{(hi / lo - 1) * 100:.0f}%</b><span>₹{lo} Cr to ₹{hi} Cr</span></div>
+        <div class="us"><small><i></i>Manthan price change</small><b>0%</b><span>{inr(year / 12)} a month at both ends</span></div></div>
+      <h4>Your growth against your platform price</h4>{band_chart(lo, hi)}
       <div class="px-bars"><p>What you pay Manthan per rupee managed keeps falling</p>
         <div><span>At ₹{lo} Cr</span><i style="width:100%"></i><b>{bps_lo:.1f} bps</b><span>At ₹{hi} Cr</span><i style="width:{bps_hi / bps_lo:.0%}"></i><b>{bps_hi:.1f} bps</b></div></div></article>'''
 
@@ -179,24 +170,20 @@ def calculator():
     tabs = "".join(f'<button type="button"{" aria-current=step" if i == 0 else ""}>{i + 1} {t}</button>' for i, t in enumerate([s[0] for s in steps] + ["Your cost"]))
     panes = "".join(f'<div class="px-pane"{" hidden" if i else ""}><h3 class="serif" tabindex="-1">{h}</h3><p>{p}</p><div class="px-fields">' + "".join(f"<div>{f}</div>" for f in fs) + "</div></div>"
                     for i, (_, h, p, fs) in enumerate(steps))
-    cfg = {k: v for k, v in C.items() if SHOW_MARKET or not k.startswith(("COMPETITOR", "MARKET"))}
     return f'''<div class="px-calc" id="px-calc"><div class="px-steps" role="group" aria-label="Calculator steps">{tabs}</div>
       {panes}
       <div class="px-pane" hidden><h3 class="serif" tabindex="-1" data-r="title">Your cost</h3><p data-r="sub"></p>
-        <div class="px-totals" data-r="totals"></div><div class="px-why"><b>How we got here</b><ul data-r="why"></ul></div>
+        <div class="px-totals" data-r="totals"></div><div class="px-duel" data-r="duel"></div><div class="px-why"><b>How we got here</b><ul data-r="why"></ul></div>
         <div class="px-result"><div class="px-years" role="region" aria-label="Cost year by year" tabindex="0"><table data-r="years"></table></div>
-          <div class="px-line"><h4>Annual cost as your book grows</h4><p class="px-key" data-r="key"></p><div class="px-chart" data-chart><svg viewBox="0 0 400 250" role="img" aria-label="Line chart of annual cost over five years"></svg><div class="px-tip" hidden></div></div></div></div>
+          <div class="px-line"><h4>Your growth against your Manthan bill, since year 1</h4><p class="px-key" data-r="key"></p><div class="px-chart" data-chart><svg viewBox="0 0 400 250" role="img" aria-label="Line chart of AUM growth and Manthan bill growth over five years"></svg><div class="px-tip" hidden></div></div></div></div>
         <p class="fine" data-r="note"></p></div>
       <div class="px-nav"><button type="button" class="btn btn-ghost" data-go="-1" hidden>Back</button><button type="button" class="btn btn-primary" data-go="1">Next</button></div></div>
-    <script type="application/json" id="px-config">{json.dumps({"config": cfg, "tiers": TIERS}, ensure_ascii=False)}</script>'''
+    <script type="application/json" id="px-config">{json.dumps({"config": C, "tiers": TIERS}, ensure_ascii=False)}</script>'''
 
 # ------------------------------------------------------------------ page
 def pricing_body():
     lo, mid, hi = C["AUM_MAX"]
-    lede = "Your growth does not increase the price of the platform." + (" With AUM-linked pricing, every crore you add raises the bill." if SHOW_MARKET else "")
-    note = f"Percentages show the change in annual list price between the two AUM points, within one plan and before the {ESCALATION} annual escalation on Growth Plus."
-    if SHOW_MARKET:
-        note += " The AUM-linked line is illustrative and uses slab rates publicly listed by a widely used platform in December 2026. It compares how prices move with AUM, not the price levels or what each plan includes."
+    note = f"Percentages show the change in AUM and in the list price between the two AUM points, within one plan and before the {ESCALATION} annual escalation on Growth Plus."
     return f'''  <section class="page-hero px-hero"><div class="hero-bg" aria-hidden="true"></div><div class="wrap"><p class="who">Manthan pricing</p>
     <h1>Pricing built to enable your growth, not to tax it.</h1>
     <p class="lede">Four plans. Flat pricing from Growth upward, so adding clients and assets inside a plan never adds to your bill.</p>
@@ -210,7 +197,7 @@ def pricing_body():
       <p class="muted">A basis point (bps) is 0.01%. Base costs 1 bps of your AUM a year, with a minimum of {inr(C["BASE_MIN"])}.</p></div>
     <div class="px-ex">{bps_example(10)}{bps_example(50)}{bps_example(100)}</div></div></section>
 
-  <section class="section sense-sec" id="flat-pricing"><div class="wrap"><div class="section-head"><p class="who">Flat pricing for bigger books</p><h2>Grow inside a plan and the bill stays where it was.</h2><p class="lede">{lede}</p></div>
+  <section class="section sense-sec" id="flat-pricing"><div class="wrap"><div class="section-head"><p class="who">Flat pricing for bigger books</p><h2>Grow inside a plan and the bill stays where it was.</h2><p class="lede">Your growth does not increase the price of the platform.</p></div>
     <div class="px-flats">{flat_card(TIERS[1], lo, mid, C["GROWTH_YEAR"])}{flat_card(TIERS[2], mid, hi, C["PLUS_YEAR"])}</div>
     <p class="px-note">{note}</p></div></section>
 
@@ -218,7 +205,7 @@ def pricing_body():
       <button type="button" class="btn btn-primary" id="px-toggle" aria-expanded="false" aria-controls="px-compare">Show detailed comparison</button></div>
     {comparison()}</div></section>
 
-  <section class="section tint" id="calculator"><div class="wrap"><span class="eyebrow">Cost calculator</span><h2>See your total cost over 1, 3 and 5 years.</h2>
+  <section class="section tint" id="calculator"><div class="wrap"><span class="eyebrow">Cost calculator</span><h2>See your monthly price as your business grows.</h2>
     <p class="lede" style="margin-top:12px">Tell us about your practice in five short steps. We project the plan you would be on each year as your book grows.</p>
     {calculator()}</div></section>
 

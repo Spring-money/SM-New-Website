@@ -6,3 +6,5 @@ PREVIEW-README.txt
 shots/
 _pricing.json
 _pricing_test.js
+_internal_files_test.mjs
+netlify/

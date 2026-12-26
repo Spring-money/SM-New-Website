@@ -8,12 +8,6 @@
   var short = function (n) { return n >= 1e7 ? "₹" + trim(n / 1e7) + " Cr" : n >= 1e5 ? "₹" + trim(n / 1e5) + " lakh" : inr(n); };
   var cr = function (v) { return "₹" + (v >= 100 ? Math.round(v) : Math.round(v * 10) / 10).toLocaleString("en-IN") + " Cr"; };
 
-  /* Market benchmark: flat, then a marginal rate on each AUM slab. Not published above the last slab. */
-  function marketYear(aum, C) {
-    if (!C.SHOW_COMPETITOR || aum > C.MARKET_SLABS[C.MARKET_SLABS.length - 1][1]) return null;
-    return C.MARKET_SLABS.reduce(function (sum, s) { return aum > s[0] ? sum + (Math.min(aum, s[1]) - s[0]) * s[2] : sum; }, C.MARKET_FLAT);
-  }
-
   var band = function (v, maxes) { var i = 0; while (i < maxes.length && v > maxes[i]) i++; return i; };
 
   /* Five years: the plan each year is the highest one that any single input needs. */
@@ -37,12 +31,12 @@
       else if (tier === 1) cost = C.GROWTH_YEAR * offer + (p.app ? C.BRANDED_APP_GROWTH : 0);
       else if (tier === 2) cost = C.PLUS_YEAR * Math.pow(1 + C.PLUS_ESCALATION, plusYears++) * offer + Math.max(0, p.seats - C.PLUS_SEATS) * C.EXTRA_SEAT_YEAR;
       else cost = C.ENT_YEAR;
-      rows.push({ y: y, aum: aum, clients: clients, tier: tier, drivers: drivers, cost: cost, market: marketYear(aum, C) });
+      rows.push({ y: y, aum: aum, clients: clients, tier: tier, drivers: drivers, cost: cost });
     }
     return rows;
   }
 
-  if (typeof document === "undefined") { module.exports = { project: project, marketYear: marketYear }; return; }
+  if (typeof document === "undefined") { module.exports = { project: project }; return; }
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -99,24 +93,29 @@
   var pick = function (name) { return $("input[name=px-" + name + "]:checked", calc).value; };
   var sum = function (rows, k) { return rows.reduce(function (a, r) { return a + r[k]; }, 0); };
   var bps = function (r) { return (r.cost / (r.aum * 1000)).toFixed(1); };
-  var known = function (r) { return r.market !== null; };
+  var pct = function (n) { return (n > 0 ? "+" : "") + n + "%"; };
   var ent = function (r) { return r.tier === 3; };
 
   function render() {
     var p = { aum: val("aum"), clients: val("clients"), aumG: val("aumG") / 100, cliG: val("cliG") / 100, seats: val("seats"), recs: val("recs"),
       assets: +pick("assets"), network: +pick("network"), app: +pick("app"), yearly: pick("billing") === "yearly" };
-    var rows = project(p, C), first = rows[0], last = rows[4], mkt = C.SHOW_COMPETITOR;
+    var rows = project(p, C), first = rows[0], last = rows[4];
     out("title").textContent = "You would start on " + TIERS[first.tier];
     out("sub").textContent = (first.tier === last.tier ? "and stay on it for all five years" : "and reach " + TIERS[last.tier] + " by year 5,")
       + " as your book grows from " + cr(first.aum) + " to " + cr(last.aum) + ".";
 
     out("totals").innerHTML = [1, 3, 5].map(function (n) {
-      var part = rows.slice(0, n);
-      return "<div><small>Total over " + n + " year" + (n > 1 ? "s" : "") + "</small><b>" + (part.some(ent) ? "from " : "") + short(sum(part, "cost")) + "</b>"
-        + (mkt ? "<small>" + C.COMPETITOR_NAME + (part.every(known) ? ", list price: " + short(sum(part, "market")) : ": not published above ₹1,000 Cr") + "</small>" : "") + "</div>";
+      var part = rows.slice(0, n), r = rows[n - 1];
+      return "<div><small>Year " + n + " · AUM " + cr(r.aum) + "</small><b>" + (ent(r) ? "from " : "") + inr(r.cost / 12) + " <span>a month</span></b><small>"
+        + "Total over " + n + " year" + (n > 1 ? "s" : "") + ": " + (part.some(ent) ? "from " : "") + short(sum(part, "cost")) + "</small></div>";
     }).join("");
 
-    var aumUp = Math.round((last.aum / first.aum - 1) * 100), costUp = Math.round((last.cost / first.cost - 1) * 100);
+    /* Growth since year 1, for the two tiles and the chart */
+    rows.forEach(function (r) { r.aumUp = Math.round((r.aum / first.aum - 1) * 100); r.costUp = Math.round((r.cost / first.cost - 1) * 100); });
+    var aumUp = last.aumUp, costUp = last.costUp;
+    out("duel").innerHTML = '<div><small><i class="aum"></i>Your AUM by year 5</small><b>' + pct(aumUp) + "</b><span>" + cr(first.aum) + " to " + cr(last.aum) + "</span></div>"
+      + '<div class="us"><small><i></i>Your Manthan bill by year 5</small><b>' + pct(costUp) + "</b><span>" + inr(first.cost / 12) + " to " + (ent(last) ? "from " : "") + inr(last.cost / 12) + " a month</span></div>";
+
     var why = [first.drivers.length ? TIERS[first.tier] + " fits because you need " + first.drivers.join(", ") + "." : "Base covers everything you selected."];
     rows.slice(1).forEach(function (r, i) { if (r.tier !== rows[i].tier) why.push("In year " + r.y + " you move to " + TIERS[r.tier] + ": " + r.drivers.join(", ") + "."); });
     why.push("Over five years your AUM grows " + aumUp + "% while your annual bill " + (costUp > 0 ? "grows " + costUp + "%" : costUp < 0 ? "falls " + -costUp + "%" : "does not change")
@@ -124,43 +123,42 @@
     if (first.tier < 2) why.push(TIERS[first.tier] + " includes " + TIERS[first.tier + 1] + " features free for your first 3 months.");
     out("why").innerHTML = why.map(function (w) { return "<li>" + w + "</li>"; }).join("");
 
-    out("years").innerHTML = '<thead><tr><th scope="col">Year</th><th scope="col">AUM</th><th scope="col">Plan</th><th scope="col">Manthan</th><th scope="col">bps of AUM</th>'
-      + (mkt ? '<th scope="col">' + C.COMPETITOR_NAME + "</th>" : "") + "</tr></thead><tbody>" + rows.map(function (r) {
-        return '<tr><th scope="row">' + r.y + "</th><td>" + cr(r.aum) + "</td><td>" + TIERS[r.tier] + "</td><td>" + (ent(r) ? "from " : "") + short(r.cost) + "</td><td>" + bps(r) + "</td>"
-          + (mkt ? "<td>" + (known(r) ? short(r.market) : "n/a") + "</td>" : "") + "</tr>"; }).join("") + "</tbody>";
+    out("years").innerHTML = '<thead><tr><th scope="col">Year</th><th scope="col">AUM</th><th scope="col">Plan</th><th scope="col">Manthan a month</th><th scope="col">bps of AUM</th></tr></thead><tbody>'
+      + rows.map(function (r) {
+        return '<tr><th scope="row">' + r.y + "</th><td>" + cr(r.aum) + "</td><td>" + TIERS[r.tier] + "</td><td>" + (ent(r) ? "from " : "") + inr(r.cost / 12) + "</td><td>" + bps(r) + "</td></tr>"; }).join("") + "</tbody>";
 
     draw(rows);
-    var note = ["Estimates only, excluding GST and third-party charges. AUM is taken at the start of each year."];
+    var note = ["Estimates only, excluding GST and third-party charges. AUM is taken at the start of each year. Monthly prices are the year's cost divided by 12."];
     if (p.yearly) note.push("The " + Math.round(C.YEARLY_DISCOUNT * 100) + "% yearly offer is applied to year " + (C.OFFER_YEARS === 1 ? "1 only" : "1 to " + C.OFFER_YEARS) + "; later years are at list price.");
     if (rows.some(function (r) { return r.tier === 2; })) note.push("Growth Plus list price rises " + Math.round(C.PLUS_ESCALATION * 100) + "% a year from your first year on it.");
     if (rows.some(ent)) note.push("Enterprise is shown at its " + inr(C.ENT_YEAR / 12) + " a month minimum; the final price depends on scope.");
-    if (mkt) note.push("The market figures are illustrative. They use " + C.COMPETITOR_SOURCE + ", are based on average mutual fund AUM, and exclude GST and separately charged items. Plans differ in what they include, so compare features as well as price.");
     out("note").textContent = note.join(" ");
   }
 
   function draw(rows) {
     var W = 400, H = 250, L = 64, R = 100, T = 16, B = 32, pw = W - L - R, ph = H - T - B;
-    var series = [{ name: "Manthan", label: "Manthan", cls: "us", k: "cost" }];
-    if (rows.every(known)) series.push({ name: C.COMPETITOR_NAME, label: "AUM-linked", cls: "mkt", k: "market" });
-    var max = 1.12 * Math.max.apply(null, rows.map(function (r) { return Math.max.apply(null, series.map(function (s) { return r[s.k]; })); }));
-    var gap = [1e4, 2e4, 5e4, 1e5, 2e5, 5e5, 1e6, 2e6, 5e6].filter(function (s) { return max / s <= 5; })[0] || 1e7;
-    var x = function (i) { return L + pw * i / 4; }, y = function (v) { return T + ph - ph * v / max; }, g = "";
-    for (var v = 0; v <= max; v += gap) g += '<line class="grid" x1="' + L + '" x2="' + (L + pw) + '" y1="' + y(v) + '" y2="' + y(v) + '"/><text x="' + (L - 8) + '" y="' + (y(v) + 4) + '" text-anchor="end">' + (v ? short(v).slice(1) : 0) + "</text>";
+    var series = [{ name: "Your AUM", cls: "aum", k: "aumUp" }, { name: "Manthan bill", cls: "us", k: "costUp" }];
+    var all = rows.reduce(function (a, r) { return a.concat(r.aumUp, r.costUp); }, []);
+    var span = Math.max(10, Math.max.apply(null, all) - Math.min.apply(null, all));
+    var gap = [5, 10, 25, 50, 100, 250, 500, 1000, 2500].filter(function (s) { return span / s <= 5; })[0] || 10000;
+    var min = Math.floor(Math.min.apply(null, all) / gap) * gap, max = Math.max(min + gap, Math.ceil(Math.max.apply(null, all) / gap) * gap);
+    var x = function (i) { return L + pw * i / 4; }, y = function (v) { return T + ph - ph * (v - min) / (max - min); }, g = "";
+    for (var v = min; v <= max; v += gap) g += '<line class="grid" x1="' + L + '" x2="' + (L + pw) + '" y1="' + y(v) + '" y2="' + y(v) + '"/><text x="' + (L - 8) + '" y="' + (y(v) + 4) + '" text-anchor="end">' + pct(v) + "</text>";
     rows.forEach(function (r, i) { g += '<text x="' + x(i) + '" y="' + (H - 8) + '" text-anchor="middle">Year ' + r.y + "</text>"; });
     var ends = series.map(function (s) { return y(rows[4][s.k]); });
-    if (series.length === 2 && Math.abs(ends[0] - ends[1]) < 18) { var up = ends[0] < ends[1] ? 0 : 1; ends[up] -= 9; ends[1 - up] += 9; }
+    if (Math.abs(ends[0] - ends[1]) < 18) { var up = ends[0] < ends[1] ? 0 : 1; ends[up] -= 9; ends[1 - up] += 9; }
     series.forEach(function (s, n) {
       g += '<polyline class="' + s.cls + '" points="' + rows.map(function (r, i) { return x(i) + "," + y(r[s.k]); }).join(" ") + '"/>'
         + rows.map(function (r, i) { return '<circle class="' + s.cls + '-dot" cx="' + x(i) + '" cy="' + y(r[s.k]) + '" r="4"/>'; }).join("")
-        + '<text class="lb" x="' + (x(4) + 10) + '" y="' + (ends[n] + 4) + '">' + s.label + "</text>";
+        + '<text class="lb" x="' + (x(4) + 10) + '" y="' + (ends[n] + 4) + '">' + s.name + "</text>";
     });
     g += '<line class="xh" y1="' + T + '" y2="' + (T + ph) + '" visibility="hidden"/>';
     rows.forEach(function (r, i) {
       g += '<rect class="hit" x="' + (x(i) - pw / 8) + '" y="' + T + '" width="' + pw / 4 + '" height="' + ph + '" data-x="' + x(i) + '" data-y="' + Math.min.apply(null, series.map(function (s) { return y(r[s.k]); }))
-        + '" data-tip="Year ' + r.y + " · " + cr(r.aum) + series.map(function (s) { return "|" + s.name + ": " + short(r[s.k]); }).join("") + '"/>';
+        + '" data-tip="Year ' + r.y + " · " + cr(r.aum) + series.map(function (s) { return "|" + s.name + ": " + pct(r[s.k]); }).join("") + '"/>';
     });
     $(".px-line svg", calc).innerHTML = g;
-    out("key").innerHTML = series.length > 1 ? series.map(function (s) { return '<span><i class="' + s.cls + '"></i>' + s.name + "</span>"; }).join("") : "";
+    out("key").innerHTML = series.map(function (s) { return '<span><i class="' + s.cls + '"></i>' + s.name + "</span>"; }).join("");
   }
 
   function go(n) {

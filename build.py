@@ -688,7 +688,7 @@ def write_soon(name, title, who, lede):
     page(name, f"{title} | Spring Money", lede, body, robots="noindex")
 
 def write_pricing():
-    page("pricing.html", "Manthan pricing: plans for RIAs and mutual fund distributors | Spring Money", "Four Manthan plans for Indian wealth advisors, with flat pricing from Growth upward. Compare every feature and estimate your cost over 1, 3 and 5 years.", pricing_body())
+    page("pricing.html", "Manthan pricing: plans for RIAs and mutual fund distributors | Spring Money", "Four Manthan plans for Indian wealth advisors, with flat pricing from Growth upward. Compare every feature and estimate your monthly price as your business grows.", pricing_body())
 
 def write_redirects():
     with open(os.path.join(ROOT, "_redirects"), "w") as f:

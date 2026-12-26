@@ -1,9 +1,6 @@
 {
  "config": {
   "SHOW_ROLLOUT_TAGS": true,
-  "SHOW_COMPETITOR": true,
-  "COMPETITOR_NAME": "AUM-linked platforms",
-  "COMPETITOR_SOURCE": "publicly listed slab rates of a widely used AUM-linked platform, December 2026",
   "YEARLY_DISCOUNT": 0.2,
   "OFFER_YEARS": 1,
   "BASE_MIN": 25000,
@@ -33,29 +30,6 @@
    0,
    25,
    150
-  ],
-  "MARKET_FLAT": 25000,
-  "MARKET_SLABS": [
-   [
-    25,
-    100,
-    1000
-   ],
-   [
-    100,
-    300,
-    500
-   ],
-   [
-    300,
-    600,
-    400
-   ],
-   [
-    600,
-    1000,
-    300
-   ]
   ]
  },
  "tiers": ["Base", "Growth", "Growth Plus", "Enterprise"],
@@ -235,11 +209,10 @@
     {"feature": "Client data lifecycle", "base": true, "growth": true, "growthPlus": true, "enterprise": true, "description": "Safe deletion, restore, merge and clean-up of client data", "status": "available", "sourceModule": 21}
   ]}
  ],
- "marketBenchmarkAnnualByAumCr": {"10": 25000, "25": 25000, "60": 60000, "100": 100000, "200": 150000, "300": 200000, "500": 280000, "600": 320000, "1000": 440000},
  "calculatorTestCases": [
-  {"name": "defaults", "inputs": {"aum": 80, "clients": 400, "aumGrowth": 0.25, "clientGrowth": 0.15, "seats": 4, "assets": "mf+equity", "network": false, "customApp": false, "billing": "yearly", "aiMeetingTranscripts": 10}, "expected": [{"year": 1, "aumCr": 80, "clients": 400, "plan": "Growth", "manthanAnnual": 240000, "marketAnnual": 80000}, {"year": 2, "aumCr": 100, "clients": 460, "plan": "Growth", "manthanAnnual": 300000, "marketAnnual": 100000}, {"year": 3, "aumCr": 125, "clients": 529, "plan": "Growth", "manthanAnnual": 300000, "marketAnnual": 112500}, {"year": 4, "aumCr": 156.25, "clients": 608, "plan": "Growth", "manthanAnnual": 300000, "marketAnnual": 128125}, {"year": 5, "aumCr": 195.31, "clients": 700, "plan": "Growth", "manthanAnnual": 300000, "marketAnnual": 147656}]},
-  {"name": "small base book", "inputs": {"aum": 10, "clients": 100, "aumGrowth": 0.3, "clientGrowth": 0.15, "seats": 2, "assets": "mf", "network": false, "customApp": false, "billing": "yearly", "aiMeetingTranscripts": 0}, "expected": [{"year": 1, "aumCr": 10, "clients": 100, "plan": "Base", "manthanAnnual": 25000, "marketAnnual": 25000}, {"year": 2, "aumCr": 13, "clients": 115, "plan": "Base", "manthanAnnual": 25000, "marketAnnual": 25000}, {"year": 3, "aumCr": 16.9, "clients": 132, "plan": "Base", "manthanAnnual": 25000, "marketAnnual": 25000}, {"year": 4, "aumCr": 21.97, "clients": 152, "plan": "Base", "manthanAnnual": 25000, "marketAnnual": 25000}, {"year": 5, "aumCr": 28.56, "clients": 175, "plan": "Base", "manthanAnnual": 28561, "marketAnnual": 28561}]},
-  {"name": "growth plus with extra seats, monthly", "inputs": {"aum": 250, "clients": 1500, "aumGrowth": 0.25, "clientGrowth": 0.15, "seats": 18, "assets": "all", "network": false, "customApp": true, "billing": "monthly", "aiMeetingTranscripts": 10}, "expected": [{"year": 1, "aumCr": 250, "clients": 1500, "plan": "Growth Plus", "manthanAnnual": 636000, "marketAnnual": 175000}, {"year": 2, "aumCr": 312.5, "clients": 1725, "plan": "Growth Plus", "manthanAnnual": 696000, "marketAnnual": 205000}, {"year": 3, "aumCr": 390.63, "clients": 1984, "plan": "Growth Plus", "manthanAnnual": 762000, "marketAnnual": 236250}, {"year": 4, "aumCr": 488.28, "clients": 2281, "plan": "Enterprise", "manthanAnnual": 1200000, "marketAnnual": 275313}, {"year": 5, "aumCr": 610.35, "clients": 2624, "plan": "Enterprise", "manthanAnnual": 1200000, "marketAnnual": 323105}]},
-  {"name": "growth with custom app, monthly, no growth", "inputs": {"aum": 80, "clients": 400, "aumGrowth": 0, "clientGrowth": 0, "seats": 4, "assets": "mf+equity", "network": false, "customApp": true, "billing": "monthly", "aiMeetingTranscripts": 10}, "expected": [{"year": 1, "aumCr": 80, "clients": 400, "plan": "Growth", "manthanAnnual": 375000, "marketAnnual": 80000}, {"year": 2, "aumCr": 80, "clients": 400, "plan": "Growth", "manthanAnnual": 375000, "marketAnnual": 80000}, {"year": 3, "aumCr": 80, "clients": 400, "plan": "Growth", "manthanAnnual": 375000, "marketAnnual": 80000}, {"year": 4, "aumCr": 80, "clients": 400, "plan": "Growth", "manthanAnnual": 375000, "marketAnnual": 80000}, {"year": 5, "aumCr": 80, "clients": 400, "plan": "Growth", "manthanAnnual": 375000, "marketAnnual": 80000}]}
+  {"name": "defaults", "inputs": {"aum": 80, "clients": 400, "aumGrowth": 0.25, "clientGrowth": 0.15, "seats": 4, "assets": "mf+equity", "network": false, "customApp": false, "billing": "yearly", "aiMeetingTranscripts": 10}, "expected": [{"year": 1, "aumCr": 80, "clients": 400, "plan": "Growth", "manthanAnnual": 240000}, {"year": 2, "aumCr": 100, "clients": 460, "plan": "Growth", "manthanAnnual": 300000}, {"year": 3, "aumCr": 125, "clients": 529, "plan": "Growth", "manthanAnnual": 300000}, {"year": 4, "aumCr": 156.25, "clients": 608, "plan": "Growth", "manthanAnnual": 300000}, {"year": 5, "aumCr": 195.31, "clients": 700, "plan": "Growth", "manthanAnnual": 300000}]},
+  {"name": "small base book", "inputs": {"aum": 10, "clients": 100, "aumGrowth": 0.3, "clientGrowth": 0.15, "seats": 2, "assets": "mf", "network": false, "customApp": false, "billing": "yearly", "aiMeetingTranscripts": 0}, "expected": [{"year": 1, "aumCr": 10, "clients": 100, "plan": "Base", "manthanAnnual": 25000}, {"year": 2, "aumCr": 13, "clients": 115, "plan": "Base", "manthanAnnual": 25000}, {"year": 3, "aumCr": 16.9, "clients": 132, "plan": "Base", "manthanAnnual": 25000}, {"year": 4, "aumCr": 21.97, "clients": 152, "plan": "Base", "manthanAnnual": 25000}, {"year": 5, "aumCr": 28.56, "clients": 175, "plan": "Base", "manthanAnnual": 28561}]},
+  {"name": "growth plus with extra seats, monthly", "inputs": {"aum": 250, "clients": 1500, "aumGrowth": 0.25, "clientGrowth": 0.15, "seats": 18, "assets": "all", "network": false, "customApp": true, "billing": "monthly", "aiMeetingTranscripts": 10}, "expected": [{"year": 1, "aumCr": 250, "clients": 1500, "plan": "Growth Plus", "manthanAnnual": 636000}, {"year": 2, "aumCr": 312.5, "clients": 1725, "plan": "Growth Plus", "manthanAnnual": 696000}, {"year": 3, "aumCr": 390.63, "clients": 1984, "plan": "Growth Plus", "manthanAnnual": 762000}, {"year": 4, "aumCr": 488.28, "clients": 2281, "plan": "Enterprise", "manthanAnnual": 1200000}, {"year": 5, "aumCr": 610.35, "clients": 2624, "plan": "Enterprise", "manthanAnnual": 1200000}]},
+  {"name": "growth with custom app, monthly, no growth", "inputs": {"aum": 80, "clients": 400, "aumGrowth": 0, "clientGrowth": 0, "seats": 4, "assets": "mf+equity", "network": false, "customApp": true, "billing": "monthly", "aiMeetingTranscripts": 10}, "expected": [{"year": 1, "aumCr": 80, "clients": 400, "plan": "Growth", "manthanAnnual": 375000}, {"year": 2, "aumCr": 80, "clients": 400, "plan": "Growth", "manthanAnnual": 375000}, {"year": 3, "aumCr": 80, "clients": 400, "plan": "Growth", "manthanAnnual": 375000}, {"year": 4, "aumCr": 80, "clients": 400, "plan": "Growth", "manthanAnnual": 375000}, {"year": 5, "aumCr": 80, "clients": 400, "plan": "Growth", "manthanAnnual": 375000}]}
  ]
 }
