@@ -727,6 +727,23 @@ def write_redirects():
     redirect_stub("platform.html", "manthan.html", "Manthan | Spring Money")
     redirect_stub("demo.html", "get-in-touch.html", "Get in touch | Spring Money")
 
+SITE = "https://spring.money"
+PLACEHOLDERS = {"privacy.html", "terms.html", "grievances.html", "takedown.html"}  # add to the sitemap once their text is final
+
+def write_sitemap():
+    urls = ""
+    for name in sorted(os.listdir(ROOT)):
+        if not name.endswith(".html") or name.startswith("_") or name in PLACEHOLDERS:
+            continue
+        with open(os.path.join(ROOT, name)) as f:
+            if '<meta name="robots" content="noindex">' in f.read():
+                continue
+        urls += f"  <url><loc>{SITE}/{'' if name == 'index.html' else name[:-5]}</loc></url>\n"
+    with open(os.path.join(ROOT, "sitemap.xml"), "w") as f:
+        f.write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
+    with open(os.path.join(ROOT, "robots.txt"), "w") as f:
+        f.write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
+
 if __name__ == "__main__":
     write_home(); write_manthan(); write_features(); write_faq(); write_sense(); write_mfd(); write_ria(); write_partners()
     write_security(); write_about(); write_contact(); write_calculators()
@@ -743,5 +760,5 @@ if __name__ == "__main__":
     write_soon("for-amc.html", "For AMCs", "For AMCs", "Spring Money for asset management companies is coming soon. Get in touch to talk to us.")
     write_soon("clients.html", "Clients", "About us", "Our client stories are coming soon.")
     write_soon("find-an-advisor.html", "Find an advisor", "Resources", "A directory of SEBI-registered investment advisers is coming soon.")
-    write_redirects()
+    write_redirects(); write_sitemap()
     print("built")
