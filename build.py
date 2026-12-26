@@ -751,7 +751,7 @@ if __name__ == "__main__":
     write_legal("takedown.html", "Takedown policy", ["What this policy covers", "How to ask us to remove content", "What we need from you", "How we respond", "Contact"])
     write_delete_account(); write_pricing(); write_404()
     for name in ("privacy-policy.html", "privacy.html"):
-        write_app_legal(name, "Privacy policy", "<p>Last updated June 01, 2022</p>\n" + PRIVACY_POLICY)
+        write_app_legal(name, "Privacy policy", "<p>Last updated December 26, 2026</p>\n" + PRIVACY_POLICY)
     for name in ("terms-of-service.html", "terms.html"):
         write_app_legal(name, "Terms and conditions", TERMS_OF_SERVICE)
     write_soon("for-pms.html", "For portfolio managers", "For wealth advisors · PMS", "Manthan for PMS firms is coming soon. Get in touch if you'd like to hear when it's ready.")
