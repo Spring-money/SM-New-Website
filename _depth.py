@@ -1,5 +1,6 @@
 """Depth sections for website v2 (Claude pass, 6 Oct 2026). Imported by build.py."""
 from _features import directory, count
+from _pricing import PRICE_ANSWER
 
 def dashboard_mock():
     tiles = [("Assets", "412.6", "Cr", "₹"), ("SIP book", "1.84", "Cr a month", "₹"), ("Client families", "1,286", "", ""), ("Net sales", "9.3", "Cr this month", "₹")]
@@ -91,7 +92,6 @@ FAQ_SENSE = [
  ("What can we ask it?", "Questions about your own firm's records: families, SIPs, tasks, documents, plans and fees. Answers are labelled AI-generated, and your team checks them before using them."),
  ("Where is our data processed, and is it used to train models?", "Ask us and we will answer in writing. We publish only what is confirmed."),
 ]
-PRICE_ANSWER = "3 basis points (0.03%) a year of managed assets on the platform, billed monthly, plus GST. All capabilities and updates are included."
 FAQ_HOME = [
  ("Who is Manthan built for?", "SEBI-registered investment advisers (RIAs), mutual fund distributors (MFDs) and wealth practices, whether you advise, distribute or both."),
  ("Will our clients see the Spring Money brand?", "Only as a small technology credit. Your firm's name, logo, colours and typography lead every screen."),

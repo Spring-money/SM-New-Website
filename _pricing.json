@@ -1,0 +1,218 @@
+{
+ "config": {
+  "SHOW_ROLLOUT_TAGS": true,
+  "YEARLY_DISCOUNT": 0.2,
+  "OFFER_YEARS": 1,
+  "BASE_MIN": 25000,
+  "BASE_PER_CR": 1000,
+  "GROWTH_YEAR": 300000,
+  "PLUS_YEAR": 600000,
+  "PLUS_ESCALATION": 0.1,
+  "ENT_YEAR": 1200000,
+  "BRANDED_APP_GROWTH": 75000,
+  "EXTRA_SEAT_YEAR": 12000,
+  "PLUS_SEATS": 15,
+  "AUM_MAX": [
+   60,
+   200,
+   500
+  ],
+  "CLIENT_MAX": [
+   250,
+   1000,
+   2000
+  ],
+  "SEAT_MAX": [
+   3,
+   5
+  ],
+  "REC_MAX": [
+   0,
+   25,
+   150
+  ]
+ },
+ "tiers": ["Base", "Growth", "Growth Plus", "Enterprise"],
+ "comparison": [
+  {"section": "Who it suits", "rows": [
+    {"feature": "AUM or AUA", "base": "₹10–60 Cr", "growth": "₹60–200 Cr", "growthPlus": "₹200–500 Cr", "enterprise": "Above ₹500 Cr", "description": null, "status": "available", "sourceModule": null},
+    {"feature": "Clients", "base": "Up to 250", "growth": "Up to 1,000", "growthPlus": "Up to 2,000", "enterprise": "Beyond 2,000", "description": null, "status": "available", "sourceModule": null}
+  ]},
+  {"section": "Pricing and offers", "rows": [
+    {"feature": "List price", "base": "₹25,000 a year or 1 bps of AUM, whichever is higher", "growth": "₹25,000 a month, flat", "growthPlus": "₹50,000 a month, flat", "enterprise": "From ₹1,00,000 a month", "description": null, "status": "available", "sourceModule": null},
+    {"feature": "Yearly billing offer (limited period)", "base": false, "growth": "20% off: ₹2,40,000 a year", "growthPlus": "20% off: ₹4,80,000 a year", "enterprise": "By contract", "description": null, "status": "available", "sourceModule": null},
+    {"feature": "Free upgrade trial", "base": "Growth features for the first 3 months", "growth": "Growth Plus features for the first 3 months", "growthPlus": false, "enterprise": false, "description": null, "status": "available", "sourceModule": null},
+    {"feature": "Annual price escalation", "base": false, "growth": false, "growthPlus": "10% a year", "enterprise": "By contract", "description": null, "status": "available", "sourceModule": null}
+  ]},
+  {"section": "Platform, hosting and scale", "rows": [
+    {"feature": "Hosting", "base": "Shared, multi-tenant", "growth": "Dedicated, single-tenant", "growthPlus": "Dedicated, single-tenant", "enterprise": "Dedicated or self-hosted", "description": null, "status": "available", "sourceModule": null},
+    {"feature": "ARN or RIA codes", "base": "Up to 2", "growth": "Up to 5", "growthPlus": "Unlimited", "enterprise": "Unlimited", "description": null, "status": "available", "sourceModule": null},
+    {"feature": "Sub-broker network management", "base": false, "growth": false, "growthPlus": true, "enterprise": true, "description": null, "status": "available", "sourceModule": null},
+    {"feature": "Multi-city operations", "base": false, "growth": false, "growthPlus": true, "enterprise": true, "description": null, "status": "available", "sourceModule": null},
+    {"feature": "Other asset classes beyond mutual funds and equity", "base": false, "growth": false, "growthPlus": true, "enterprise": true, "description": "Deposits, bonds, gold, property, PMS, AIF and retirement assets", "status": "available", "sourceModule": null}
+  ]},
+  {"section": "Clients, onboarding and service", "rows": [
+    {"feature": "Client List and Client Records", "base": true, "growth": true, "growthPlus": true, "enterprise": true, "description": "The list of all clients and families, the ways to add a client, and the client page that opens from it", "status": "available", "sourceModule": 1},
+    {"feature": "Client Profile and Client Information Form", "base": true, "growth": true, "growthPlus": true, "enterprise": true, "description": "One place for a client's personal, contact, tax, bank and nominee details, and the full information form used to open exchange accounts", "status": "available", "sourceModule": 2},
+    {"feature": "Family Management", "base": true, "growth": true, "growthPlus": true, "enterprise": true, "description": "Tools to build and change families: members, relations, family head, guardians and bulk family mapping from Excel", "status": "available", "sourceModule": 3},
+    {"feature": "Client Settings, Logins and Devices", "base": true, "growth": true, "growthPlus": true, "enterprise": true, "description": "Per-family settings for portfolio visibility, logins, email choices and devices, with a history of every change", "status": "available", "sourceModule": 4},
+    {"feature": "Client Onboarding", "base": true, "growth": true, "growthPlus": true, "enterprise": true, "description": "The step-by-step onboarding of a family, from profile and fees through compliance to investment accounts", "status": "available", "sourceModule": 7},
+    {"feature": "Advisory Agreements and E-sign", "base": true, "growth": true, "growthPlus": true, "enterprise": true, "description": "Preparing, signing and recording the advisory agreement, and the e-signature service behind it", "status": "available", "sourceModule": 8},
+    {"feature": "Risk Profiling and Advice Readiness", "base": true, "growth": true, "growthPlus": true, "enterprise": true, "description": "Risk questionnaires, scores, overrides and the checks that show whether a family is ready to receive advice", "status": "available", "sourceModule": 9},
+    {"feature": "KYC, Central KYC and DigiLocker", "base": true, "growth": true, "growthPlus": true, "enterprise": true, "description": "Checking and completing KYC for every family member, through KYC agencies, central KYC and DigiLocker", "status": "available", "sourceModule": 10},
+    {"feature": "Document Vault", "base": true, "growth": true, "growthPlus": true, "enterprise": true, "description": "Secure storage of client documents, shared between the firm and the client", "status": "available", "sourceModule": 13},
+    {"feature": "Change Requests, Consent and Privacy", "base": true, "growth": true, "growthPlus": true, "enterprise": true, "description": "Handling of clients' requests to change their details, and of consent and personal-data requests", "status": "available", "sourceModule": 12},
+    {"feature": "Client Team and Relationship Managers", "base": false, "growth": true, "growthPlus": true, "enterprise": true, "description": "Who looks after each client: relationship managers, collaborators, sub-brokers and the escalation chain", "status": "available", "sourceModule": 5},
+    {"feature": "Client Notes and Activity", "base": false, "growth": true, "growthPlus": true, "enterprise": true, "description": "A timeline of notes, calls and app activity for each family", "status": "rollout", "sourceModule": 6},
+    {"feature": "Task Centre", "base": false, "growth": true, "growthPlus": true, "enterprise": true, "description": "Personal, client and team tasks for the firm's staff", "status": "available", "sourceModule": 14},
+    {"feature": "Meeting Centre", "base": false, "growth": true, "growthPlus": true, "enterprise": true, "description": "Scheduling, running and recording client review meetings", "status": "available", "sourceModule": 15},
+    {"feature": "Client Reviews", "base": false, "growth": true, "growthPlus": true, "enterprise": true, "description": "A periodic portfolio review that advisers release to families in the client portal", "status": "available", "sourceModule": 16},
+    {"feature": "Suitability and Compliance Review", "base": false, "growth": true, "growthPlus": true, "enterprise": true, "description": "Checks that advice and orders fit the client, and a review of families who are served under both advisory and distribution", "status": "available", "sourceModule": 19},
+    {"feature": "Onboarding designer", "base": false, "growth": false, "growthPlus": true, "enterprise": true, "description": "Design your own onboarding journey, agreements, fees and risk questionnaire", "status": "available", "sourceModule": 11},
+    {"feature": "Household Graph", "base": false, "growth": false, "growthPlus": true, "enterprise": true, "description": "A map of a wider household with its people, companies and trusts, and their combined wealth", "status": "available", "sourceModule": 17},
+    {"feature": "NRI Desk", "base": false, "growth": false, "growthPlus": true, "enterprise": true, "description": "Tools for non-resident clients: residential status, repatriation, tax deducted at source and document expiry", "status": "available", "sourceModule": 18},
+    {"feature": "Custom fields and form rules", "base": false, "growth": false, "growthPlus": true, "enterprise": true, "description": "Tools that adapt forms and reports to each firm's own fields", "status": "available", "sourceModule": 20}
+  ]},
+  {"section": "Financial planning and advice", "rows": [
+    {"feature": "Financial records and goals", "base": true, "growth": true, "growthPlus": true, "enterprise": true, "description": "Stores the goals, assets, loans, insurance, income and expenses of each family", "status": "available", "sourceModule": 23},
+    {"feature": "Asset Valuation and Reminders", "base": true, "growth": true, "growthPlus": true, "enterprise": true, "description": "Keeps the value of non-market assets current in the background and reminds clients about insurance renewals", "status": "available", "sourceModule": 24},
+    {"feature": "Calculators", "base": true, "growth": true, "growthPlus": true, "enterprise": true, "description": "Investment, retirement, goal, insurance and tax calculators for advisers", "status": "available", "sourceModule": 31},
+    {"feature": "Client Portfolio Pages", "base": true, "growth": true, "growthPlus": true, "enterprise": true, "description": "Shows the holdings of one client by asset class, with a full view for mutual funds", "status": "available", "sourceModule": 32},
+    {"feature": "Client Planning Tab", "base": false, "growth": true, "growthPlus": true, "enterprise": true, "description": "Plan health, facts, cash flow and protection for a client, in one planning area", "status": "available", "sourceModule": 22},
+    {"feature": "Goal planning and allocation", "base": false, "growth": true, "growthPlus": true, "enterprise": true, "description": "Sets assets aside for goals at class or holding level", "status": "available", "sourceModule": 25},
+    {"feature": "Advice Centre: financial plans", "base": false, "growth": true, "growthPlus": true, "enterprise": true, "description": "The adviser workspace to prepare, review, approve and publish financial plans", "status": "available", "sourceModule": 27},
+    {"feature": "Advice Centre: advice records", "base": false, "growth": true, "growthPlus": true, "enterprise": true, "description": "Records the advice given to each client, with its type, reason and status", "status": "available", "sourceModule": 28},
+    {"feature": "Portfolio Overlap and Drift", "base": false, "growth": true, "growthPlus": true, "enterprise": true, "description": "Shows where the funds of a family hold the same shares and how far the portfolio is from its target", "status": "available", "sourceModule": 33},
+    {"feature": "Asset Buckets", "base": false, "growth": false, "growthPlus": true, "enterprise": true, "description": "Reusable allocation rules that a firm writes once and applies to many goals", "status": "available", "sourceModule": 26},
+    {"feature": "Insurance Gap", "base": false, "growth": false, "growthPlus": true, "enterprise": true, "description": "Compares the life and health cover a client has with the cover the client needs", "status": "available", "sourceModule": 29},
+    {"feature": "Tax Optimiser", "base": false, "growth": false, "growthPlus": true, "enterprise": true, "description": "Estimates capital gains tax for a family and finds ways to lower it", "status": "available", "sourceModule": 30},
+    {"feature": "Firm-specific planning extensions", "base": false, "growth": false, "growthPlus": false, "enterprise": true, "description": "Planning sections and written plan formats built for one firm", "status": "available", "sourceModule": 35}
+  ]},
+  {"section": "Mutual fund transactions", "rows": [
+    {"feature": "Mutual Fund Account Opening", "base": true, "growth": true, "growthPlus": true, "enterprise": true, "description": "Opens client accounts on BSE StAR MF, NSE NMF II and MF Utilities from one guided form, and follows each registration to active", "status": "available", "sourceModule": 36},
+    {"feature": "Mutual Fund Orders, SIP, STP and SWP", "base": true, "growth": true, "growthPlus": true, "enterprise": true, "description": "Places and tracks purchases, redemptions, switches and systematic plans on BSE, NSE and MF Utilities from the client page", "status": "available", "sourceModule": 37},
+    {"feature": "Payment Mandates", "base": true, "growth": true, "growthPlus": true, "enterprise": true, "description": "Registers and tracks bank mandates on BSE, NSE and MF Utilities so SIP instalments can be collected", "status": "available", "sourceModule": 39},
+    {"feature": "Exchange and Registrar Credentials", "base": true, "growth": true, "growthPlus": true, "enterprise": true, "description": "Lets a firm manage its own BSE login and registrar logins, and keeps them in step with the central gateway", "status": "available", "sourceModule": 41},
+    {"feature": "Mutual Fund Account Import", "base": true, "growth": true, "growthPlus": true, "enterprise": true, "description": "Brings a firm's existing BSE and NSE client codes, with their mandates, into the platform and links them to clients", "status": "rollout", "sourceModule": 40},
+    {"feature": "Baskets and Action Plan", "base": false, "growth": true, "growthPlus": true, "enterprise": true, "description": "Buys a published group of schemes in one go, and plans, approves and tracks changes to a client's mutual fund holdings", "status": "available", "sourceModule": 38},
+    {"feature": "Scheduled transactions: SIP Desk", "base": false, "growth": true, "growthPlus": true, "enterprise": true, "description": "Daily work lists for SIPs, transfers, withdrawals and mandates across the firm", "status": "available", "sourceModule": 68},
+    {"feature": "Scheduled transactions: SIP Recovery", "base": false, "growth": true, "growthPlus": true, "enterprise": true, "description": "A worklist of failed SIP mandates, with deadlines, owners and message templates to help staff fix them", "status": "rollout", "sourceModule": 42},
+    {"feature": "Account Aggregator", "base": false, "growth": true, "growthPlus": true, "enterprise": true, "description": "Fetches a client's financial data from linked institutions with the client's consent", "status": "available", "sourceModule": 44}
+  ]},
+  {"section": "Operations and data", "rows": [
+    {"feature": "RTA Reconciliation", "base": true, "growth": true, "growthPlus": true, "enterprise": true, "description": "Connects the firm to registrar (CAMS and KFintech) mails and shows, step by step, how those mails become holdings", "status": "available", "sourceModule": 46},
+    {"feature": "Data Feeds and Registrar Pipeline", "base": true, "growth": true, "growthPlus": true, "enterprise": true, "description": "Monitors registrar feeds and runs the scheduled jobs that turn registrar files into transactions and holdings", "status": "available", "sourceModule": 48},
+    {"feature": "CAS Imports", "base": true, "growth": true, "growthPlus": true, "enterprise": true, "description": "Imports consolidated account statements (CAS), maps them to clients and keeps a log", "status": "available", "sourceModule": 49},
+    {"feature": "Folio and Scheme Matching", "base": true, "growth": true, "growthPlus": true, "enterprise": true, "description": "Work queues that connect folios, schemes and SIP instalments to the right records, plus folio search and statements", "status": "available", "sourceModule": 50},
+    {"feature": "Client Data Clean-up", "base": true, "growth": true, "growthPlus": true, "enterprise": true, "description": "Finds and fixes duplicate, exited, minor and registrar-created client records", "status": "available", "sourceModule": 51},
+    {"feature": "Data Management", "base": true, "growth": true, "growthPlus": true, "enterprise": true, "description": "Manual and bulk entry of transactions, corrections, and spreadsheet imports of assets", "status": "available", "sourceModule": 52},
+    {"feature": "Transaction Classification and Data Exceptions", "base": true, "growth": true, "growthPlus": true, "enterprise": true, "description": "Decides what each registrar transaction is, and queues holdings the feeds do not explain", "status": "available", "sourceModule": 53},
+    {"feature": "Holdings Reconciliation", "base": true, "growth": true, "growthPlus": true, "enterprise": true, "description": "Compares holdings with uploaded registrar balance files and shows differences", "status": "available", "sourceModule": 54},
+    {"feature": "NAV and Valuation", "base": true, "growth": true, "growthPlus": true, "enterprise": true, "description": "Keeps fund prices and holdings values current, and revalues fixed-income and retirement assets", "status": "available", "sourceModule": 55},
+    {"feature": "Data Health, Audit and Retention", "base": true, "growth": true, "growthPlus": true, "enterprise": true, "description": "Shows how current and complete data is, records every change and controls deletion", "status": "available", "sourceModule": 57},
+    {"feature": "Month-end Data Close", "base": false, "growth": true, "growthPlus": true, "enterprise": true, "description": "Checks, signs off and freezes the mutual fund data of a month", "status": "available", "sourceModule": 56}
+  ]},
+  {"section": "Equity", "rows": [
+    {"feature": "Stocks Portfolio and Ledger", "base": false, "growth": true, "growthPlus": true, "enterprise": true, "description": "Shows what listed shares, ETFs, REITs and InvITs each client and family holds, and keeps the trade ledger behind it", "status": "rollout", "sourceModule": 62},
+    {"feature": "Stock Imports", "base": false, "growth": true, "growthPlus": true, "enterprise": true, "description": "Loads stock trades from broker and portfolio software files, checks them and posts them to the ledger", "status": "available", "sourceModule": 63},
+    {"feature": "Stock Operations", "base": false, "growth": true, "growthPlus": true, "enterprise": true, "description": "Gives operations staff the queues, corporate actions, reconciliation and settings needed to keep stock records correct", "status": "rollout", "sourceModule": 64},
+    {"feature": "Stock Reports", "base": false, "growth": true, "growthPlus": true, "enterprise": true, "description": "Fourteen stock reports for a client or family, each viewable on screen and downloadable as branded PDF or Excel", "status": "available", "sourceModule": 65}
+  ]},
+  {"section": "Reports and research", "rows": [
+    {"feature": "Adviser Dashboard and Daily Work", "base": true, "growth": true, "growthPlus": true, "enterprise": true, "description": "The adviser's home page, daily list and operations control screen", "status": "available", "sourceModule": 72},
+    {"feature": "Client Reports", "base": true, "growth": true, "growthPlus": true, "enterprise": true, "description": "Reports on one client or family, shown as tabs on the client's page and available for download", "status": "available", "sourceModule": 67},
+    {"feature": "Research", "base": "Mutual funds", "growth": "Mutual funds and stocks", "growthPlus": "Mutual funds and stocks", "enterprise": "Mutual funds and stocks", "description": "Market, stock and mutual fund research for advisers, with figures and no recommendations", "status": "available", "sourceModule": 73},
+    {"feature": "Transaction, Compliance and Tax Desks", "base": false, "growth": true, "growthPlus": true, "enterprise": true, "description": "Firm-wide lists for checking transactions, closing compliance gaps and producing tax files in bulk", "status": "available", "sourceModule": 69},
+    {"feature": "Business Reports", "base": false, "growth": true, "growthPlus": true, "enterprise": true, "description": "Shows how the firm's assets, clients, SIPs and revenue are changing", "status": "available", "sourceModule": 70},
+    {"feature": "Report Delivery and Custom Reports", "base": false, "growth": true, "growthPlus": true, "enterprise": true, "description": "Finds, builds, brands, downloads and emails reports", "status": "available", "sourceModule": 71}
+  ]},
+  {"section": "CRM and communication", "rows": [
+    {"feature": "CRM: Leads", "base": "50 active leads a month", "growth": "500 active leads", "growthPlus": "Unlimited", "enterprise": "Unlimited", "description": "Records, works and converts prospective clients", "status": "rollout", "sourceModule": 75},
+    {"feature": "CRM: Contacts, Tasks and Team", "base": false, "growth": true, "growthPlus": true, "enterprise": true, "description": "Shared CRM records and daily work: contacts, organizations, notes, tasks, call logs, dashboards and team structure", "status": "rollout", "sourceModule": 76},
+    {"feature": "CRM: Opportunities and Pipelines", "base": false, "growth": true, "growthPlus": true, "enterprise": true, "description": "Tracks new business from existing clients and leads through sales stages, with stage checks and rules that raise opportunities automatically", "status": "rollout", "sourceModule": 77},
+    {"feature": "CRM: Campaigns, WhatsApp and Calls", "base": false, "growth": "Email campaigns", "growthPlus": "Email, WhatsApp and calls", "enterprise": "Email, WhatsApp and calls", "description": "Reaches leads and clients by email series, WhatsApp and phone, with consent checks", "status": "rollout", "sourceModule": 78},
+    {"feature": "Chat", "base": false, "growth": "6-month history", "growthPlus": "24-month history", "enterprise": "History by contract", "description": "Secure messaging between clients and their adviser team", "status": "rollout", "sourceModule": 79},
+    {"feature": "Notifications", "base": true, "growth": true, "growthPlus": true, "enterprise": true, "description": "One service that sends push, web push, email and in-app messages to clients and staff, with controls, logs and test modes", "status": "available", "sourceModule": 80},
+    {"feature": "Email Administration", "base": false, "growth": true, "growthPlus": true, "enterprise": true, "description": "Controls which emails leave the platform, how they look, who receives them and how fast they are sent", "status": "available", "sourceModule": 89}
+  ]},
+  {"section": "Billing, team and firm administration", "rows": [
+    {"feature": "Firm Administration and Feature Control", "base": true, "growth": true, "growthPlus": true, "enterprise": true, "description": "Firm-wide settings, client portal choices, mobile app versions and the switches that turn features on or off", "status": "available", "sourceModule": 90},
+    {"feature": "Login and Security", "base": true, "growth": true, "growthPlus": true, "enterprise": true, "description": "Sign-in for staff and clients, one-time codes, passwords, usernames and who may see which client", "status": "available", "sourceModule": 88},
+    {"feature": "Help and Support", "base": true, "growth": true, "growthPlus": true, "enterprise": true, "description": "Lets planner staff raise and follow tickets with the platform’s support team, and reports problems automatically", "status": "available", "sourceModule": 81},
+    {"feature": "Brokerage", "base": false, "growth": true, "growthPlus": true, "enterprise": true, "description": "For distributors: loads commission files, checks them against expected rates, bills fund houses, pays sub-brokers and closes each month", "status": "rollout", "sourceModule": 82},
+    {"feature": "Fee Invoicing", "base": false, "growth": true, "growthPlus": true, "enterprise": true, "description": "For advisory firms: sets fee plans, creates monthly or one-off GST invoices, sends them and records payments and corrections", "status": "rollout", "sourceModule": 83},
+    {"feature": "HRMS: HR and Payroll", "base": false, "growth": true, "growthPlus": true, "enterprise": true, "description": "Staff records, attendance, compliance declarations and Indian payroll, used from the office screens", "status": "available", "sourceModule": 84},
+    {"feature": "Adviser Productivity", "base": false, "growth": false, "growthPlus": true, "enterprise": true, "description": "Helps staff decide what to do each day: a daily digest, suggested next actions, client health scores and certification tracking", "status": "rollout", "sourceModule": 85},
+    {"feature": "Rules Builder", "base": false, "growth": false, "growthPlus": true, "enterprise": true, "description": "Lets an admin write, test and approve business rules without code", "status": "rollout", "sourceModule": 86}
+  ]},
+  {"section": "Investor portal and mobile app", "rows": [
+    {"feature": "Investor access: Sign-in and accounts", "base": true, "growth": true, "growthPlus": true, "enterprise": true, "description": "How investors sign up, sign in, recover access and look after their login on the web portal and the mobile app", "status": "available", "sourceModule": 91},
+    {"feature": "Investor portal: Home dashboard", "base": true, "growth": true, "growthPlus": true, "enterprise": true, "description": "The first screen after sign-in: wealth summary, next actions and shortcuts", "status": "available", "sourceModule": 93},
+    {"feature": "Investor portal: Portfolio", "base": true, "growth": true, "growthPlus": true, "enterprise": true, "description": "Holdings, allocation, SIPs and transactions across mutual funds, shares and every other asset class", "status": "available", "sourceModule": 94},
+    {"feature": "Investor portal: Onboarding journey", "base": true, "growth": true, "growthPlus": true, "enterprise": true, "description": "The steps a new client completes: details, KYC, agreement, fee payment, investment accounts and mandate", "status": "available", "sourceModule": 104},
+    {"feature": "Investor portal: Risk profile", "base": true, "growth": true, "growthPlus": true, "enterprise": true, "description": "The questionnaire that sets the investor's risk profile, its result and its history", "status": "available", "sourceModule": 105},
+    {"feature": "Investor portal: Financial information", "base": true, "growth": true, "growthPlus": true, "enterprise": true, "description": "Forms where the investor records family, income, spending, assets, loans and insurance", "status": "available", "sourceModule": 106},
+    {"feature": "Investor portal: Mutual fund accounts and mandates", "base": true, "growth": true, "growthPlus": true, "enterprise": true, "description": "Opening an exchange account for mutual funds and setting up a bank mandate", "status": "available", "sourceModule": 108},
+    {"feature": "Investor portal: Order approvals and requests", "base": true, "growth": true, "growthPlus": true, "enterprise": true, "description": "Orders the adviser prepares and the investor approves, plus requests an investor can make", "status": "available", "sourceModule": 98},
+    {"feature": "Investor portal: Document vault", "base": true, "growth": true, "growthPlus": true, "enterprise": true, "description": "Shared folder of the investor's documents with the firm", "status": "available", "sourceModule": 101},
+    {"feature": "Investor portal: Profile and change requests", "base": true, "growth": true, "growthPlus": true, "enterprise": true, "description": "What the firm holds about the investor, and how the investor asks for a change", "status": "available", "sourceModule": 102},
+    {"feature": "Investor portal: Privacy and consents", "base": true, "growth": true, "growthPlus": true, "enterprise": true, "description": "Privacy notice, consents and data requests under data protection rules", "status": "available", "sourceModule": 103},
+    {"feature": "Investor portal: Notifications", "base": true, "growth": true, "growthPlus": true, "enterprise": true, "description": "Alerts inside the portal, in the browser and on the phone", "status": "available", "sourceModule": 111},
+    {"feature": "Investor app: App lock and device security", "base": false, "growth": true, "growthPlus": true, "enterprise": true, "description": "App lock, branding, updates, offline handling and problem capture that sit behind every investor screen", "status": "available", "sourceModule": 92},
+    {"feature": "Investor app: Reports", "base": false, "growth": true, "growthPlus": true, "enterprise": true, "description": "Statements the investor can open and share from the mobile app", "status": "available", "sourceModule": 95},
+    {"feature": "Investor portal: Goals and financial plan", "base": false, "growth": true, "growthPlus": true, "enterprise": true, "description": "Financial goals, how they are funded, the published plan and planning tools", "status": "available", "sourceModule": 96},
+    {"feature": "Investor portal: Activity, advice and meetings", "base": false, "growth": true, "growthPlus": true, "enterprise": true, "description": "One place for tasks, advice, queries and meetings with the adviser", "status": "available", "sourceModule": 97},
+    {"feature": "Investor portal: Chat", "base": false, "growth": true, "growthPlus": true, "enterprise": true, "description": "Messaging between the investor and the firm", "status": "rollout", "sourceModule": 99},
+    {"feature": "Investor portal: Account Aggregator", "base": false, "growth": true, "growthPlus": true, "enterprise": true, "description": "Lets the investor share bank and investment data with the firm by consent", "status": "available", "sourceModule": 107},
+    {"feature": "Investor portal: Markets and stock research", "base": false, "growth": true, "growthPlus": true, "enterprise": true, "description": "Market levels, fund search and company research for investors", "status": "available", "sourceModule": 109},
+    {"feature": "Investor portal: Periodic reviews", "base": false, "growth": true, "growthPlus": true, "enterprise": true, "description": "A look back at each month, quarter or year with the firm", "status": "available", "sourceModule": 110},
+    {"feature": "Investor app: Spring Sense", "base": false, "growth": false, "growthPlus": true, "enterprise": true, "description": "An assistant in the mobile app that answers questions about the investor's own money", "status": "available", "sourceModule": 100}
+  ]},
+  {"section": "AI", "rows": [
+    {"feature": "Spring Sense AI assistant for advisers", "base": true, "growth": true, "growthPlus": true, "enterprise": true, "description": "Spring Sense answers advisers’ questions about client portfolios, funds and markets, and a meeting assistant drafts minutes", "status": "available", "sourceModule": 87},
+    {"feature": "AI seats", "base": "3", "growth": "5", "growthPlus": "15", "enterprise": "Unlimited", "description": null, "status": "available", "sourceModule": null},
+    {"feature": "AI usage per seat", "base": "Standard", "growth": "3× standard", "growthPlus": "5× standard", "enterprise": "Unlimited, fair use", "description": null, "status": "available", "sourceModule": null},
+    {"feature": "Extra AI seats", "base": false, "growth": false, "growthPlus": "₹1,000 a seat a month", "enterprise": "Included", "description": null, "status": "available", "sourceModule": null},
+    {"feature": "AI meeting transcripts and minutes", "base": false, "growth": "25 meetings a month", "growthPlus": "150 meetings a month", "enterprise": "Unlimited", "description": "Turns a meeting transcript into agenda, minutes, summary and follow-up tasks", "status": "rollout", "sourceModule": 15}
+  ]},
+  {"section": "Messaging suites and security", "rows": [
+    {"feature": "Email suite", "base": false, "growth": true, "growthPlus": true, "enterprise": true, "description": null, "status": "available", "sourceModule": null},
+    {"feature": "SMS suite", "base": false, "growth": true, "growthPlus": true, "enterprise": true, "description": null, "status": "available", "sourceModule": null},
+    {"feature": "WhatsApp suite", "base": false, "growth": false, "growthPlus": true, "enterprise": true, "description": null, "status": "available", "sourceModule": null},
+    {"feature": "Two-factor sign-in by email OTP", "base": true, "growth": true, "growthPlus": true, "enterprise": true, "description": null, "status": "available", "sourceModule": null},
+    {"feature": "Two-factor sign-in by SMS OTP", "base": false, "growth": true, "growthPlus": true, "enterprise": true, "description": null, "status": "available", "sourceModule": null}
+  ]},
+  {"section": "Mobile app", "rows": [
+    {"feature": "Common Manthan mobile app", "base": true, "growth": true, "growthPlus": true, "enterprise": true, "description": null, "status": "available", "sourceModule": null},
+    {"feature": "Custom-made app in your own brand", "base": false, "growth": "Opt-in, ₹75,000 a year", "growthPlus": "Included", "enterprise": "Included", "description": null, "status": "available", "sourceModule": null}
+  ]},
+  {"section": "Integrations and customisation", "rows": [
+    {"feature": "PMS, AIF and bond platform integrations", "base": false, "growth": false, "growthPlus": true, "enterprise": true, "description": null, "status": "available", "sourceModule": null},
+    {"feature": "Customisation hours", "base": false, "growth": false, "growthPlus": "200 a year", "enterprise": "Dedicated bandwidth", "description": null, "status": "available", "sourceModule": null},
+    {"feature": "Early access and roadmap influence", "base": false, "growth": false, "growthPlus": true, "enterprise": true, "description": null, "status": "available", "sourceModule": null}
+  ]},
+  {"section": "Onboarding, training and support", "rows": [
+    {"feature": "Guided onboarding", "base": "One-time session", "growth": "8 hours", "growthPlus": "20 hours", "enterprise": "Enterprise deployment", "description": null, "status": "available", "sourceModule": null},
+    {"feature": "Extra training", "base": false, "growth": "₹1,000 an hour", "growthPlus": "₹1,000 an hour", "enterprise": "By contract", "description": null, "status": "available", "sourceModule": null},
+    {"feature": "FAQs, text and video guides", "base": true, "growth": true, "growthPlus": true, "enterprise": true, "description": null, "status": "available", "sourceModule": null},
+    {"feature": "Helpdesk and email support", "base": true, "growth": true, "growthPlus": true, "enterprise": true, "description": null, "status": "available", "sourceModule": null},
+    {"feature": "Phone support", "base": false, "growth": true, "growthPlus": true, "enterprise": true, "description": null, "status": "available", "sourceModule": null},
+    {"feature": "Support hours", "base": "10 AM to 6 PM", "growth": "10 AM to 6 PM", "growthPlus": "7 AM to 11 PM", "enterprise": "7 AM to 11 PM", "description": null, "status": "available", "sourceModule": null},
+    {"feature": "Priority support, first response in 4 hours", "base": false, "growth": false, "growthPlus": true, "enterprise": "Contract SLAs", "description": null, "status": "available", "sourceModule": null},
+    {"feature": "Dedicated relationship manager", "base": false, "growth": false, "growthPlus": false, "enterprise": true, "description": null, "status": "available", "sourceModule": null}
+  ]},
+  {"section": "Platform services in every plan", "rows": [
+    {"feature": "Exchange, registrar and KYC gateway", "base": true, "growth": true, "growthPlus": true, "enterprise": true, "description": "Shared gateway to exchanges, registrars, KYC agencies and data providers", "status": "available", "sourceModule": 112},
+    {"feature": "Market data service", "base": true, "growth": true, "growthPlus": true, "enterprise": true, "description": "Prices, indices, company and fund data", "status": "available", "sourceModule": 113},
+    {"feature": "Daily business figures", "base": true, "growth": true, "growthPlus": true, "enterprise": true, "description": "Calculates business figures each day and serves them to the adviser and investor dashboards", "status": "available", "sourceModule": 59},
+    {"feature": "Proactive monitoring and helpdesk", "base": true, "growth": true, "growthPlus": true, "enterprise": true, "description": "Errors are gathered centrally and driven to a fix", "status": "available", "sourceModule": 114},
+    {"feature": "Client data lifecycle", "base": true, "growth": true, "growthPlus": true, "enterprise": true, "description": "Safe deletion, restore, merge and clean-up of client data", "status": "available", "sourceModule": 21}
+  ]}
+ ],
+ "calculatorTestCases": [
+  {"name": "defaults", "inputs": {"aum": 80, "clients": 400, "aumGrowth": 0.25, "clientGrowth": 0.15, "seats": 4, "assets": "mf+equity", "network": false, "customApp": false, "billing": "yearly", "aiMeetingTranscripts": 10}, "expected": [{"year": 1, "aumCr": 80, "clients": 400, "plan": "Growth", "manthanAnnual": 240000}, {"year": 2, "aumCr": 100, "clients": 460, "plan": "Growth", "manthanAnnual": 300000}, {"year": 3, "aumCr": 125, "clients": 529, "plan": "Growth", "manthanAnnual": 300000}, {"year": 4, "aumCr": 156.25, "clients": 608, "plan": "Growth", "manthanAnnual": 300000}, {"year": 5, "aumCr": 195.31, "clients": 700, "plan": "Growth", "manthanAnnual": 300000}]},
+  {"name": "small base book", "inputs": {"aum": 10, "clients": 100, "aumGrowth": 0.3, "clientGrowth": 0.15, "seats": 2, "assets": "mf", "network": false, "customApp": false, "billing": "yearly", "aiMeetingTranscripts": 0}, "expected": [{"year": 1, "aumCr": 10, "clients": 100, "plan": "Base", "manthanAnnual": 25000}, {"year": 2, "aumCr": 13, "clients": 115, "plan": "Base", "manthanAnnual": 25000}, {"year": 3, "aumCr": 16.9, "clients": 132, "plan": "Base", "manthanAnnual": 25000}, {"year": 4, "aumCr": 21.97, "clients": 152, "plan": "Base", "manthanAnnual": 25000}, {"year": 5, "aumCr": 28.56, "clients": 175, "plan": "Base", "manthanAnnual": 28561}]},
+  {"name": "growth plus with extra seats, monthly", "inputs": {"aum": 250, "clients": 1500, "aumGrowth": 0.25, "clientGrowth": 0.15, "seats": 18, "assets": "all", "network": false, "customApp": true, "billing": "monthly", "aiMeetingTranscripts": 10}, "expected": [{"year": 1, "aumCr": 250, "clients": 1500, "plan": "Growth Plus", "manthanAnnual": 636000}, {"year": 2, "aumCr": 312.5, "clients": 1725, "plan": "Growth Plus", "manthanAnnual": 696000}, {"year": 3, "aumCr": 390.63, "clients": 1984, "plan": "Growth Plus", "manthanAnnual": 762000}, {"year": 4, "aumCr": 488.28, "clients": 2281, "plan": "Enterprise", "manthanAnnual": 1200000}, {"year": 5, "aumCr": 610.35, "clients": 2624, "plan": "Enterprise", "manthanAnnual": 1200000}]},
+  {"name": "growth with custom app, monthly, no growth", "inputs": {"aum": 80, "clients": 400, "aumGrowth": 0, "clientGrowth": 0, "seats": 4, "assets": "mf+equity", "network": false, "customApp": true, "billing": "monthly", "aiMeetingTranscripts": 10}, "expected": [{"year": 1, "aumCr": 80, "clients": 400, "plan": "Growth", "manthanAnnual": 375000}, {"year": 2, "aumCr": 80, "clients": 400, "plan": "Growth", "manthanAnnual": 375000}, {"year": 3, "aumCr": 80, "clients": 400, "plan": "Growth", "manthanAnnual": 375000}, {"year": 4, "aumCr": 80, "clients": 400, "plan": "Growth", "manthanAnnual": 375000}, {"year": 5, "aumCr": 80, "clients": 400, "plan": "Growth", "manthanAnnual": 375000}]}
+ ]
+}

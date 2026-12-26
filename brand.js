@@ -74,19 +74,6 @@
     }
   });
 
-  /* ---------- Pricing illustration: 3 bps a year, billed monthly ---------- */
-  $$("[data-pcalc]").forEach(function (root) {
-    var r = $("input[type=range]", root);
-    var upd = function () {
-      var cr = +r.value, year = cr * 1e7 * 0.0003;
-      $("[data-pc-aum]", root).textContent = "₹" + cr.toLocaleString("en-IN") + " crore";
-      $("[data-pc-year]", root).textContent = inr(year);
-      $("[data-pc-month]", root).textContent = inr(year / 12);
-      r.style.setProperty("--p", ((cr - r.min) / (r.max - r.min) * 100) + "%");
-    };
-    r.addEventListener("input", upd); upd();
-  });
-
   /* ---------- Calculators ---------- */
   var fvSip = function (p, mr, n) { return mr === 0 ? p * n : p * ((Math.pow(1 + mr, n) - 1) / mr) * (1 + mr); };
   var fvStep = function (p, step, yrs, rate) { // monthly SIP, raised once a year, returns [fv, invested]
