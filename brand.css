@@ -453,3 +453,6 @@ h4 { font-family: var(--sm-font-sans); font-weight: 600; }
   .px-table small { font-size: 12px; }
   .px-fields .radio-row label { width: 100%; }
 }
+
+/* Page not found */
+.links-404 { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 24px; }
