@@ -6,6 +6,12 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 WA = "https://wa.me/918668484607?text=Hi%2C%20I%27d%20like%20to%20know%20more%20about%20Manthan"
 MAIL = "mailto:sayhi@spring.money?subject=Manthan%20enquiry"
 GIT = "get-in-touch.html"
+SITE = "https://spring.money"  # the main address: www.spring.money and springmoney.ai serve the same pages
+SAME_AS = {"privacy.html": "privacy-policy.html", "terms.html": "terms-of-service.html"}  # two addresses, one text
+
+def site_url(name):
+    name = SAME_AS.get(name, name)
+    return f"{SITE}/" + ("" if name == "index.html" else name[:-5])
 # Open item 5: Spring Sense status. One switch for the whole site.
 SENSE_STATUS = "Rolling out to firms now"
 
@@ -26,7 +32,7 @@ ADVISORS = [("RIA", "for-ria.html", "SEBI-registered investment advisers"), ("MF
             ("PMS", None, "Portfolio managers"), ("RA", None, "Research analysts")]
 RESOURCES = [("Calculators", "calculators.html", "Illustrative tools for client meetings")]
 
-def head(title, desc, robots=""):
+def head(name, title, desc, robots=""):
     nav = ('      <li><a href="manthan.html">Manthan</a></li>\n'
            '      <li><a href="spring-sense.html"><img class="ss-nav" src="assets/spring-sense.svg" alt="">Spring Sense</a></li>\n'
            '      <li><a href="pricing.html">Pricing</a></li>\n'
@@ -34,7 +40,7 @@ def head(title, desc, robots=""):
            + '      <li><a href="partners.html">Partners</a></li>\n'
            + dd("Resources", RESOURCES, "resources")
            + f'      <li class="nav-cta"><a class="btn btn-primary" href="{GIT}">Get in touch</a></li>\n')
-    rb = f'<meta name="robots" content="{robots}">\n' if robots else ""
+    rb = f'<meta name="robots" content="{robots}">\n' if robots else f'<link rel="canonical" href="{site_url(name)}">\n'
     return f'''<!doctype html>
 <html lang="en-IN">
 <head>
@@ -109,7 +115,7 @@ BANNER = f'''  <section class="cta"><div class="wrap">
 
 def page(name, title, desc, body, robots=""):
     with open(os.path.join(ROOT, name), "w") as f:
-        f.write(head(title, desc, robots) + body + ("" if name in ("get-in-touch.html", "pricing.html") else BANNER) + FOOT)
+        f.write(head(name, title, desc, robots) + body + ("" if name in ("get-in-touch.html", "pricing.html") else BANNER) + FOOT)
 
 def cta(h=None, extra=""):
     """Kept for old call sites; the shared banner is added by page()."""
